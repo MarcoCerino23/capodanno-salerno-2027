@@ -2,247 +2,471 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf8f4" />
   <title>Capodanno a Salerno — Guida 2027</title>
-  <meta name="description" content="I migliori posti dove cenare a Salerno a Capodanno: cenoni confermati con prezzi reali, ristoranti, pizzerie prenotabili, locali senza prenotazione e street food." />
+  <meta name="description" content="Guida mobile ai migliori posti dove cenare a Capodanno a Salerno: cenoni 31/12 con prezzi reali, ristoranti, pizzerie prenotabili, locali senza prenotazione e gestione prenotazioni del gruppo." />
   <meta property="og:title" content="Capodanno a Salerno — Guida 2027" />
-  <meta property="og:description" content="Cenoni del 31 dicembre con prezzi verificati, ristoranti, pizzerie prenotabili e locali senza prenotazione scelti per posizione centro-mare e recensioni." />
+  <meta property="og:description" content="Cenoni del 31 dicembre, ristoranti, pizzerie prenotabili, locali senza prenotazione e calendario prenotazioni." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #faf8f4;
       --surface: #ffffff;
-      --surface-warm: #f3efe7;
-      --ink: #132028;
-      --ink-soft: #4e5d66;
-      --ink-faint: #7d8b94;
-      --line: rgba(19, 32, 40, 0.10);
-      --line-strong: rgba(19, 32, 40, 0.18);
-      --sea: #144d5c;
-      --sea-hover: #0e3a46;
-      --terracotta: #a64b2a;
-      --terracotta-soft: rgba(166, 75, 42, 0.10);
-      --green: #1d6b4b;
-      --amber: #9a570c;
+      --surface-warm: #f2ede4;
+      --surface-deep: #10252e;
+      --ink: #122129;
+      --ink-soft: #4e5e67;
+      --ink-faint: #7d8c95;
+      --line: rgba(18, 33, 41, 0.09);
+      --line-strong: rgba(18, 33, 41, 0.16);
+      --sea: #134e5e;
+      --sea-hover: #0d3a47;
+      --sea-soft: rgba(19, 78, 94, 0.08);
+      --terracotta: #a94c2c;
+      --terracotta-soft: rgba(169, 76, 44, 0.10);
+      --green: #186a48;
+      --green-soft: rgba(24, 106, 72, 0.10);
+      --green-line: rgba(24, 106, 72, 0.24);
+      --amber: #99580b;
+      --danger: #b42318;
       --serif: "Fraunces", Georgia, "Times New Roman", serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --shadow-card: 0 2px 10px rgba(18, 33, 41, 0.04);
+      --shadow-hover: 0 14px 32px rgba(18, 33, 41, 0.08);
+      --shadow-sheet: 0 -10px 40px rgba(16, 37, 46, 0.18);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(80px + var(--safe-bottom));
     }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
 
     a { color: inherit; text-decoration: none; }
-    button, select, input { font: inherit; color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .topbar-inner { padding: 14px 32px; } }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .brand-year {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+    .pill-btn:hover { border-color: var(--ink); background: var(--surface-warm); }
+    .pill-btn-dark {
+      background: var(--surface-deep);
+      border-color: var(--surface-deep);
+      color: #ffffff;
+    }
+    .pill-btn-dark:hover { background: var(--sea); border-color: var(--sea); }
+    .pill-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+    .desktop-only { display: none; }
+    @media (min-width: 768px) { .desktop-only { display: inline-flex; } }
 
     /* Hero */
-    .hero {
-      max-width: 1120px;
+    .hero-wrap {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 44px 20px 32px;
+      padding: 20px 16px 16px;
+    }
+    @media (min-width: 768px) { .hero-wrap { padding: 36px 32px 24px; } }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 26px 22px 24px;
+      background:
+        radial-gradient(120% 100% at 100% 0%, rgba(169, 76, 44, 0.24) 0%, rgba(16, 37, 46, 0) 58%),
+        radial-gradient(90% 100% at 0% 100%, rgba(44, 128, 148, 0.28) 0%, rgba(16, 37, 46, 0) 60%),
+        var(--surface-deep);
+      color: #f7f4ee;
     }
     @media (min-width: 768px) {
-      .hero { padding: 72px 32px 44px; }
+      .hero-card { padding: 44px 44px 36px; border-radius: 28px; }
     }
-    .hero-kicker {
+    .hero-eyebrow {
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 14px;
+      color: #e9b08e;
+      margin-bottom: 10px;
     }
-    .hero h1 {
+    .hero-card h1 {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(34px, 5.5vw, 56px);
-      line-height: 1.06;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.08;
       letter-spacing: -0.02em;
-      margin: 0 0 16px;
-      max-width: 760px;
-      color: var(--ink);
+      margin: 0 0 12px;
+      max-width: 680px;
     }
-    .hero-lead {
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--ink-soft);
-      max-width: 640px;
-      margin: 0 0 28px;
+    .hero-card h1 em {
+      font-style: italic;
+      color: #f2c7a7;
     }
-
-    /* Event Strip */
-    .event-strip {
+    .hero-desc {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(247, 244, 238, 0.80);
+      max-width: 580px;
+    }
+    .event-bar {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 18px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      padding: 14px 16px;
       border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     @media (min-width: 768px) {
-      .event-strip {
+      .event-bar {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 18px 24px;
-        gap: 24px;
+        padding: 16px 20px;
       }
-    }
-    .event-meta {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--sea);
-      margin-bottom: 3px;
     }
     .event-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--ink);
+      color: #ffffff;
     }
-    .event-note {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--ink-soft);
+    .event-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: rgba(247, 244, 238, 0.72);
     }
-    .event-link {
+    .event-cta {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--surface-warm);
-      color: var(--ink);
+      background: #ffffff;
+      color: var(--surface-deep);
+      font-size: 12.5px;
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 150ms ease;
+      transition: transform 140ms ease, opacity 140ms ease;
     }
-    .event-link:hover { background: #e8e1d5; }
+    .event-cta:hover { opacity: 0.92; transform: translateY(-1px); }
 
-    /* Sticky Minimal Filter Bar */
-    .filter-shell {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(250, 248, 244, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .filter-inner {
-      max-width: 1120px;
+    /* Bookings Summary Strip (visible whenever >=1 booking exists) */
+    .bookings-banner-wrap {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 4px 16px 8px;
+    }
+    @media (min-width: 768px) { .bookings-banner-wrap { padding: 4px 32px 12px; } }
+    .bookings-banner {
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      border-radius: 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .bookings-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
-    @media (min-width: 768px) {
-      .filter-inner { padding: 13px 32px; }
-    }
-    .tabs {
+    .bookings-banner-title {
       display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
     }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      border: 1px solid transparent;
+    .bookings-chips {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) { .bookings-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1020px) { .bookings-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .booking-mini {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .booking-mini-venue { font-weight: 700; font-size: 14px; margin: 0 0 3px; }
+    .booking-mini-meta { font-size: 12.5px; color: var(--ink-soft); margin: 0; }
+    .booking-mini-del {
+      border: none;
       background: transparent;
-      color: var(--ink-soft);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
+      color: var(--ink-faint);
       cursor: pointer;
-      transition: all 140ms ease;
+      padding: 4px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
     }
-    .tab:hover { color: var(--ink); background: var(--surface-warm); }
-    .tab[aria-selected="true"] {
-      background: var(--ink);
+    .booking-mini-del:hover { color: var(--danger); background: rgba(180, 35, 24, 0.08); }
+
+    /* Clean Search & Filter Bar */
+    .filter-bar {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 16px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .filter-bar { padding: 14px 32px 8px; gap: 14px; } }
+
+    .search-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px 0 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      box-shadow: var(--shadow-card);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .search-input::placeholder { color: var(--ink-faint); }
+    .search-input:focus {
+      border-color: var(--sea);
+      box-shadow: 0 0 0 3px rgba(19, 78, 94, 0.12);
+    }
+
+    .filter-trigger {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-card);
+      transition: all 150ms ease;
+    }
+    .filter-trigger:hover { border-color: var(--ink); }
+    .filter-trigger.has-active {
+      background: var(--surface-deep);
+      border-color: var(--surface-deep);
+      color: #ffffff;
+    }
+    .filter-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--terracotta);
       color: #ffffff;
     }
 
-    .controls-row {
+    /* Category Pills */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .tab:hover { color: var(--ink); border-color: var(--line-strong); }
+    .tab[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Active Filter Chips */
+    .active-chips {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    .mini-search {
-      width: 100%;
-      max-width: 240px;
-      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237d8b94' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center;
-      border: 1px solid var(--line-strong);
+    .active-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
       border-radius: 999px;
-      padding: 7px 14px 7px 34px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 140ms ease;
-    }
-    @media (max-width: 560px) {
-      .mini-search { max-width: none; }
-    }
-    .mini-search::placeholder { color: var(--ink-faint); font-weight: 400; }
-    .mini-search:focus, .mini-search:hover { border-color: var(--ink); }
-
-    .mini-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234e5d66' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      padding: 7px 30px 7px 13px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
+      background: var(--sea-soft);
+      color: var(--sea);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
       cursor: pointer;
-      outline: none;
-      transition: border-color 140ms ease;
     }
-    .mini-select:focus, .mini-select:hover { border-color: var(--ink); }
+    .active-chip:hover { background: rgba(19, 78, 94, 0.14); }
+    .clear-link {
+      border: none;
+      background: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px;
+    }
 
-    /* Content */
+    /* Main Content */
     .main {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 32px 20px 72px;
+      padding: 20px 16px 48px;
       display: flex;
       flex-direction: column;
-      gap: 52px;
+      gap: 44px;
     }
-    @media (min-width: 768px) {
-      .main { padding: 44px 32px 96px; gap: 64px; }
-    }
+    @media (min-width: 768px) { .main { padding: 28px 32px 84px; gap: 56px; } }
 
     .chapter-head {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 22px;
-      padding-bottom: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
     @media (min-width: 640px) {
@@ -256,11 +480,12 @@
     .chapter-title {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1.15;
       letter-spacing: -0.015em;
       margin: 0;
     }
+    @media (min-width: 768px) { .chapter-title { font-size: 27px; } }
     .chapter-sub {
       font-size: 13px;
       color: var(--ink-soft);
@@ -270,36 +495,53 @@
     .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
     @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
     @media (min-width: 1020px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
 
-    /* Editorial Card */
+    /* Venue Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
       transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     }
     .card:hover {
       transform: translateY(-2px);
       border-color: var(--line-strong);
-      box-shadow: 0 10px 30px rgba(19, 32, 40, 0.06);
+      box-shadow: var(--shadow-hover);
+    }
+    .card.is-booked {
+      border-color: var(--green-line);
     }
 
+    .card-booked-strip {
+      margin: -6px -6px 4px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .card-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-size: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .tag-guide {
       font-weight: 600;
@@ -309,10 +551,10 @@
       white-space: nowrap;
     }
     .tag-price {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--terracotta);
       background: var(--terracotta-soft);
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -321,7 +563,7 @@
       font-weight: 600;
       color: var(--ink-soft);
       background: var(--surface-warm);
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -336,20 +578,26 @@
       letter-spacing: -0.01em;
     }
     .card-kind {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 13.5px;
       color: var(--ink-soft);
     }
-    .card-loc {
+    .loc-link {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
       font-size: 13px;
-      color: var(--ink);
-      margin: 0 0 4px;
       font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 3px;
     }
+    .loc-link:hover { color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
+    .loc-pin { width: 14px; height: 14px; margin-top: 2px; flex-shrink: 0; color: var(--terracotta); }
     .card-dist {
       font-size: 12.5px;
       color: var(--ink-faint);
       margin: 0;
+      padding-left: 20px;
     }
     .card-note {
       margin: 12px 0 0;
@@ -365,27 +613,16 @@
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-    .booking-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: 10px;
     }
     .status {
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      font-size: 12.5px;
       font-weight: 600;
     }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .dot-online { background: var(--green); }
     .dot-phone { background: var(--amber); }
     .dot-walkin { background: var(--sea); }
@@ -404,7 +641,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 999px;
       background: var(--sea);
       color: #ffffff;
@@ -413,20 +650,28 @@
       transition: background 140ms ease;
     }
     .btn-primary:hover { background: var(--sea-hover); }
-    .btn-tel {
+    .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 13px;
+      gap: 5px;
+      padding: 8px 12px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: transparent;
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 600;
+      cursor: pointer;
       transition: border-color 140ms ease, background 140ms ease;
     }
-    .btn-tel:hover { border-color: var(--ink); background: var(--surface-warm); }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--surface-warm); }
+    .btn-booked {
+      border-color: var(--green-line);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
     .sub-links {
       display: flex;
       flex-wrap: wrap;
@@ -441,33 +686,23 @@
       text-underline-offset: 3px;
       text-decoration-color: var(--line-strong);
     }
-    .sub-links a:hover { color: var(--sea); text-decoration-color: var(--sea); }
+    .sub-links a:hover { color: var(--sea); }
 
     /* Empty */
     .empty {
       text-align: center;
-      padding: 56px 20px;
+      padding: 52px 20px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 20px;
     }
     .empty p { margin: 0 0 16px; color: var(--ink-soft); }
-    .empty button {
-      border: none;
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
 
     /* Footer */
     footer {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
+      padding: 20px 16px 36px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
@@ -477,91 +712,580 @@
     }
     @media (min-width: 768px) {
       footer {
-        padding: 28px 32px 56px;
+        padding: 28px 32px 52px;
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
       }
     }
     footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      padding: 8px 16px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 768px) { .mobile-nav { display: none; } }
+    .mnav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      position: relative;
+    }
+    .mnav-btn.active { color: var(--sea); background: var(--sea-soft); }
+    .mnav-btn-accent {
+      background: var(--surface-deep);
+      color: #ffffff;
+    }
+    .mnav-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 22px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Sheet / Modal */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(16, 37, 46, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .sheet-overlay.open { display: flex; }
+    @media (min-width: 640px) {
+      .sheet-overlay { align-items: center; padding: 20px; }
+    }
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-sheet);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 180ms ease-out;
+    }
+    @media (min-width: 640px) { .sheet { border-radius: 24px; } }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      margin: 10px auto 0;
+    }
+    @media (min-width: 640px) { .sheet-handle { display: none; } }
+    .sheet-head {
+      padding: 16px 20px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sheet-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .sheet-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .sheet-foot {
+      padding: 14px 20px calc(14px + var(--safe-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .sheet-foot { padding: 14px 20px; } }
+
+    /* Filter Chips inside Sheet */
+    .filter-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 0 0 10px;
+    }
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice-chip {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .choice-chip:hover { border-color: var(--ink); }
+    .choice-chip[aria-pressed="true"] {
+      background: var(--surface-deep);
+      border-color: var(--surface-deep);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Booking Form */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .field-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+    .field-input:focus {
+      border-color: var(--sea);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(19, 78, 94, 0.12);
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .stepper button {
+      width: 42px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stepper button:hover { background: var(--surface-warm); }
+    .stepper input {
+      flex: 1;
+      width: 0;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      outline: none;
+    }
+
+    /* Booking List Cards inside Modal */
+    .booking-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .booking-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .booking-item-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .booking-item-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .booking-sync-note {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--sea-soft);
+      color: var(--sea);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 80;
+      display: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface-deep);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-hover);
+      white-space: nowrap;
+    }
+    @media (min-width: 768px) { .toast { bottom: 24px; } }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-kicker">Salerno · 31 Dicembre 2026</div>
-    <h1>Dove mangiare a Capodanno a Salerno</h1>
-    <p class="hero-lead">
-      Cenoni confermati con prezzo pubblicato, ristoranti sul mare, pizzerie prenotabili e locali senza prenotazione. Dove è indicato «carta», il prezzo è la media abituale: verifica sempre l’eventuale menù fisso del 31/12.
-    </p>
 
-    <div class="event-strip">
-      <div>
-        <div class="event-meta">Il punto di riferimento sul mare · Piazza della Libertà</div>
-        <p class="event-title">Capodanno in Piazza 2027 con Rocco Hunt (pre-show 20:45 · concerto 22:00 · fuochi a mezzanotte)</p>
-        <p class="event-note">Ingresso libero tra le Luci d’Artista. In piazza varchi di sicurezza dal tardo pomeriggio; per pizzerie e osterie chiama sempre per confermare il turno serale del 31/12.</p>
-      </div>
-      <a class="event-link" href="https://cultura.comune.salerno.it/eventi/capodanno-in-piazza/" target="_blank" rel="noopener noreferrer">
-        Programma ufficiale ↗
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">Salerno</span>
+        <span class="brand-year">Capodanno 2027</span>
       </a>
+      <div class="topbar-actions">
+        <button type="button" id="topBookingsBtn" class="pill-btn desktop-only">
+          <span>Prenotazioni</span>
+          <span id="topBookingsCount" class="pill-count hidden">0</span>
+        </button>
+        <button type="button" id="topAddBookingBtn" class="pill-btn pill-btn-dark">
+          <span>+ Prenotazione</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <nav class="filter-shell" aria-label="Filtri guida">
-    <div class="filter-inner">
-      <div class="tabs" role="tablist" id="categoryTabs"></div>
-      <div class="controls-row">
-        <input id="searchInput" type="search" class="mini-search" placeholder="Cerca per nome..." aria-label="Cerca locale per nome" />
-        <select id="priceFilter" class="mini-select" aria-label="Filtra per prezzo">
-          <option value="all">Prezzo: tutti</option>
-          <option value="nye">Cenone 31/12 confermato (78–190 €)</option>
-          <option value="low">Fino a 25 € (alla carta)</option>
-          <option value="mid">25–60 € (alla carta)</option>
-          <option value="high">Oltre 60 € · Cenoni &amp; Fine dining</option>
-          <option value="tbd">31/12 su richiesta</option>
-        </select>
-        <select id="bookingFilter" class="mini-select" aria-label="Filtra per prenotazione">
-          <option value="all">Prenotazione: tutte</option>
-          <option value="online">Prenotazione online</option>
-          <option value="phone">Telefono / WhatsApp</option>
-          <option value="walkin">Non si prenota</option>
-        </select>
-        <select id="areaFilter" class="mini-select" aria-label="Filtra per zona">
-          <option value="all">Zona: tutta Salerno</option>
-          <option value="center">Centro &amp; Mare (a piedi)</option>
-          <option value="car">Fuori centro (in auto)</option>
-        </select>
+  <!-- Editorial Hero -->
+  <section class="hero-wrap">
+    <div class="hero-card">
+      <div class="hero-eyebrow">Salerno · Giovedì 31 Dicembre 2026</div>
+      <h1>Dove cenare a Capodanno, <em>sul mare e in centro</em></h1>
+      <p class="hero-desc">
+        Cenoni del 31 dicembre con tariffa confermata, migliori ristoranti e pizzerie prenotabili, locali senza prenotazione e tutte le prenotazioni salvate dal gruppo in un solo posto.
+      </p>
+      <div class="event-bar">
+        <div>
+          <p class="event-title">Rocco Hunt in Piazza della Libertà · Pre-show 20:45 · Concerto 22:00</p>
+          <p class="event-sub">Ingresso libero tra le Luci d’Artista e fuochi a mezzanotte. Varchi in piazza dal pomeriggio; conferma sempre il turno serale del 31/12.</p>
+        </div>
+        <a class="event-cta" href="https://cultura.comune.salerno.it/eventi/capodanno-in-piazza/" target="_blank" rel="noopener noreferrer">
+          Programma Comune ↗
+        </a>
       </div>
     </div>
-  </nav>
+  </section>
 
+  <!-- Live Group Bookings Banner (auto-shown when >= 1 booking exists) -->
+  <section id="bookingsBannerWrap" class="bookings-banner-wrap hidden" aria-label="Prenotazioni registrate">
+    <div class="bookings-banner">
+      <div class="bookings-banner-head">
+        <h2 class="bookings-banner-title">
+          <span class="dot dot-online" aria-hidden="true"></span>
+          <span>Le nostre prenotazioni</span>
+        </h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="bannerCopyLinkBtn" class="pill-btn" style="padding:6px 12px; font-size:12px;">Copia link aggiornato</button>
+          <button type="button" id="bannerManageBtn" class="pill-btn pill-btn-dark" style="padding:6px 12px; font-size:12px;">Gestisci</button>
+        </div>
+      </div>
+      <div id="bookingsBannerList" class="bookings-chips"></div>
+    </div>
+  </section>
+
+  <!-- Clean Search + Filter Trigger + Category Strip -->
+  <section class="filter-bar" aria-label="Ricerca e filtri">
+    <div class="search-filter-row">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" class="search-input" placeholder="Cerca locale per nome..." aria-label="Cerca locale per nome" />
+      </div>
+      <button type="button" id="openFiltersBtn" class="filter-trigger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4" />
+        </svg>
+        <span>Filtri</span>
+        <span id="filterBadge" class="filter-dot hidden">0</span>
+      </button>
+    </div>
+
+    <div class="tabs" role="tablist" id="categoryTabs"></div>
+    <div id="activeChips" class="active-chips hidden"></div>
+  </section>
+
+  <!-- Main Venues Feed -->
   <main class="main" id="content"></main>
 
   <footer>
-    <span>Prezzi dei cenoni 2027 e medie alla carta verificati su siti ufficiali, TheFork e Guida MICHELIN a dicembre 2026.</span>
+    <span>Prezzi dei cenoni 2027 e medie alla carta verificati su siti ufficiali, TheFork e Guida MICHELIN (dicembre 2026).</span>
     <a href="https://cultura.comune.salerno.it/eventi/capodanno-in-piazza/" target="_blank" rel="noopener noreferrer">Comune di Salerno · Capodanno in Piazza</a>
   </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Navigazione mobile">
+    <button type="button" id="mnavExplore" class="mnav-btn active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+      </svg>
+      <span>Esplora</span>
+    </button>
+    <button type="button" id="mnavBookings" class="mnav-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="3" />
+        <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
+      </svg>
+      <span>Prenotazioni</span>
+      <span id="mnavBadge" class="mnav-badge hidden">0</span>
+    </button>
+    <button type="button" id="mnavAdd" class="mnav-btn mnav-btn-accent">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Segna tavolo</span>
+    </button>
+  </nav>
+
+  <!-- Filters Bottom Sheet -->
+  <div id="filterSheet" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="filterSheetTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="filterSheetTitle" class="sheet-title">Filtri</h2>
+        <button type="button" class="sheet-close" data-close="filterSheet" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div>
+          <p class="filter-group-label">Fascia di prezzo</p>
+          <div class="chip-grid" id="priceChips"></div>
+        </div>
+        <div>
+          <p class="filter-group-label">Modalità di prenotazione</p>
+          <div class="chip-grid" id="bookingChips"></div>
+        </div>
+        <div>
+          <p class="filter-group-label">Zona</p>
+          <div class="chip-grid" id="areaChips"></div>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" id="resetFiltersSheetBtn" class="clear-link">Azzera filtri</button>
+        <button type="button" id="applyFiltersBtn" class="pill-btn pill-btn-dark">Mostra risultati</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookings List & Add Sheet -->
+  <div id="bookingsSheet" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="bookingsSheetTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="bookingsSheetTitle" class="sheet-title">Le nostre prenotazioni</h2>
+        <button type="button" class="sheet-close" data-close="bookingsSheet" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Toggle tabs inside sheet: Elenco / Aggiungi -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:4px; background:var(--surface-warm); border-radius:14px;">
+          <button type="button" id="subTabList" class="tab" style="border:none; text-align:center;" aria-selected="true">Elenco salvate</button>
+          <button type="button" id="subTabAdd" class="tab" style="border:none; text-align:center;" aria-selected="false">+ Aggiungi nuova</button>
+        </div>
+
+        <!-- Saved Bookings List Panel -->
+        <div id="bookingsListView" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="bookingsModalItems" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <div class="booking-sync-note">
+            Chiunque può aggiungere o rimuovere una prenotazione senza account. Dopo una modifica clicca <strong>Copia link aggiornato</strong> per condividere lo stato aggiornato con gli altri.
+          </div>
+        </div>
+
+        <!-- Add Booking Form Panel -->
+        <form id="bookingForm" class="form-grid hidden">
+          <div>
+            <label for="bVenueSelect" class="field-label">Locale</label>
+            <select id="bVenueSelect" class="field-input"></select>
+          </div>
+          <div id="bCustomVenueWrap" class="hidden">
+            <label for="bCustomVenue" class="field-label">Nome altro locale</label>
+            <input id="bCustomVenue" type="text" class="field-input" placeholder="Es. Trattoria del Porto" />
+          </div>
+          <div>
+            <label for="bSurname" class="field-label">Prenotato a nome (cognome) *</label>
+            <input id="bSurname" type="text" class="field-input" placeholder="Es. Rossi / Cerino" required />
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="bDate" class="field-label">Giorno</label>
+              <select id="bDate" class="field-input">
+                <option value="31 Dic (Cena)">31 Dic · Cena</option>
+                <option value="31 Dic (Pranzo)">31 Dic · Pranzo</option>
+                <option value="1 Gen (Pranzo)">1 Gen · Pranzo</option>
+                <option value="1 Gen (Cena)">1 Gen · Cena</option>
+                <option value="Altro">Altra data</option>
+              </select>
+            </div>
+            <div>
+              <label for="bTime" class="field-label">Orario *</label>
+              <input id="bTime" type="time" class="field-input" value="20:30" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="bGuests" class="field-label">Persone *</label>
+              <div class="stepper">
+                <button type="button" id="guestsMinus" aria-label="Diminuisci">−</button>
+                <input id="bGuests" type="number" min="1" max="50" value="4" required />
+                <button type="button" id="guestsPlus" aria-label="Aumenta">+</button>
+              </div>
+            </div>
+            <div>
+              <label for="bPhone" class="field-label">Numero telefono</label>
+              <input id="bPhone" type="tel" class="field-input" placeholder="Es. 333 1234567" />
+            </div>
+          </div>
+          <div>
+            <label for="bNotes" class="field-label">Note (facoltativo)</label>
+            <input id="bNotes" type="text" class="field-input" placeholder="Es. Tavolo interno, caparra versata, 1 celiaco" />
+          </div>
+          <button type="submit" class="pill-btn pill-btn-dark" style="height:46px; font-size:14px; margin-top:4px;">
+            Salva prenotazione
+          </button>
+        </form>
+      </div>
+
+      <div class="sheet-foot" id="bookingsSheetFoot">
+        <button type="button" id="copyLinkBookingsBtn" class="pill-btn" style="flex:1;">Copia link aggiornato</button>
+        <button type="button" id="switchToAddBtn" class="pill-btn pill-btn-dark">+ Aggiungi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
 
   <script>
     const CATEGORIES = [
       { id: 'all', label: 'Tutti' },
       { id: 'cenone', label: 'Cenone 31/12' },
-      { id: 'ristorante', label: 'Ristoranti e Osterie' },
+      { id: 'ristorante', label: 'Ristoranti' },
       { id: 'pizzeria', label: 'Pizzerie' },
       { id: 'walkin', label: 'Senza prenotazione' },
-      { id: 'altro', label: 'Enoteche e Street Food' }
+      { id: 'altro', label: 'Enoteche & Street' }
     ];
 
     const CHAPTERS = [
-      { id: 'cenone', title: 'Cenoni di Capodanno 2027', sub: 'Locali con serata del 31 dicembre confermata (prezzo pubblicato o su richiesta)' },
-      { id: 'ristorante', title: 'Ristoranti e Osterie', sub: 'I migliori indirizzi centro-mare (prezzo medio alla carta · verificare tariffa 31/12)' },
-      { id: 'pizzeria', title: 'Pizzerie su prenotazione', sub: 'Dal Lungomare alle insegne più premiate (verificare sempre apertura serale 31/12)' },
-      { id: 'walkin', title: 'Dove non si prenota', sub: 'Pizzerie storiche walk-in, street food e pasticceria' },
+      { id: 'cenone', title: 'Cenoni di Capodanno 2027', sub: 'Serata del 31 dicembre confermata · prezzo pubblicato o su richiesta' },
+      { id: 'ristorante', title: 'Ristoranti e Osterie', sub: 'Prezzo medio alla carta · verificare l’eventuale menù fisso del 31/12' },
+      { id: 'pizzeria', title: 'Pizzerie su prenotazione', sub: 'Dal Lungomare alle insegne più premiate · confermare turno serale 31/12' },
+      { id: 'walkin', title: 'Dove non si prenota', sub: 'Pizzerie walk-in, street food e pasticceria storica' },
       { id: 'altro', title: 'Enoteche e Spaghetterie', sub: 'Alternative informali di qualità in pieno centro' }
     ];
 
-    // priceConfirmed: true => official published 31/12/2026 Capodanno price
-    // priceTier: 'low' (<=25 € alla carta), 'mid' (25-60 € alla carta), 'high' (>60 € / Cenoni / Stellati)
-    // priceTbd: true => confirmed NYE event or fine dining whose 31/12 rate is only on request
+    const PRICE_OPTIONS = [
+      { id: 'all', label: 'Tutti' },
+      { id: 'nye', label: 'Cenone 31/12 confermato (78–190 €)' },
+      { id: 'low', label: 'Fino a 25 € (carta)' },
+      { id: 'mid', label: '25–60 € (carta)' },
+      { id: 'high', label: 'Oltre 60 € · Fine dining & Cenoni' },
+      { id: 'tbd', label: '31/12 su richiesta' }
+    ];
+
+    const BOOKING_OPTIONS = [
+      { id: 'all', label: 'Tutte' },
+      { id: 'online', label: 'Online (TheFork / sito)' },
+      { id: 'phone', label: 'Telefono / WhatsApp' },
+      { id: 'walkin', label: 'Non si prenota' }
+    ];
+
+    const AREA_OPTIONS = [
+      { id: 'all', label: 'Tutta Salerno' },
+      { id: 'center', label: 'Centro & Mare (a piedi)' },
+      { id: 'car', label: 'Fuori centro (in auto)' }
+    ];
+
     const VENUES = [
       // CENONI DI CAPODANNO 2027
       {
@@ -570,7 +1294,7 @@
         primaryGroup: 'cenone',
         tags: ['cenone', 'ristorante'],
         area: 'center',
-        guide: 'Top 10 Salerno · 9,7/10 TheFork',
+        guide: 'Top 10 Salerno · 9,7/10',
         priceBadge: 'Cenone 78 €',
         priceConfirmed: true,
         priceTier: 'high',
@@ -591,13 +1315,13 @@
         primaryGroup: 'cenone',
         tags: ['cenone', 'ristorante', 'pizzeria'],
         area: 'center',
-        guide: 'Gambero Rosso · 9,2/10 TheFork',
+        guide: 'Gambero Rosso · 9,2/10',
         priceBadge: 'Cenone 95 €',
         priceConfirmed: true,
         priceTier: 'high',
         priceTbd: false,
         address: 'Vicolo della Neve, 22/24',
-        dist: 'Centro storico · 5 min mare · 7 min P.zza Libertà',
+        dist: 'Centro storico · 5 min mare · 7 min palco',
         note: 'Menù Vigilia di Capodanno 95 €/persona su TheFork (Pranzo 1/1 55 €). Online pieno: chiamare per disdette.',
         booking: 'phone',
         bookingText: 'Online pieno · Chiama',
@@ -612,7 +1336,7 @@
         primaryGroup: 'cenone',
         tags: ['cenone', 'ristorante'],
         area: 'center',
-        guide: 'Famiglia Uvenude (Gambero Rosso)',
+        guide: 'Famiglia Uvenude (GR)',
         priceBadge: 'Cenone 145 €',
         priceConfirmed: true,
         priceTier: 'high',
@@ -633,13 +1357,13 @@
         primaryGroup: 'cenone',
         tags: ['cenone', 'ristorante'],
         area: 'center',
-        guide: 'Guida MICHELIN · 9,5/10 TheFork',
+        guide: 'Guida MICHELIN · 9,5/10',
         priceBadge: 'Cenone 150 €',
         priceConfirmed: true,
         priceTier: 'high',
         priceTbd: false,
         address: 'Via dei Principati, 45',
-        dist: 'Centro · 10 min dal Lungomare · 18 min da P.zza Libertà',
+        dist: 'Centro · 10 min Lungomare · 18 min palco',
         note: 'Cenone del 31/12 alle 21:00 a 150 €/persona su TheFork + Aperitivo di fine anno in corte il 31/12.',
         booking: 'online',
         bookingText: 'Online (TheFork / sito) o tel.',
@@ -657,19 +1381,19 @@
         primaryGroup: 'cenone',
         tags: ['cenone'],
         area: 'car',
-        guide: 'Cenone 2027 confermato · Vini inclusi',
+        guide: 'Confermato · Vini inclusi',
         priceBadge: 'Cenone 140 €',
         priceConfirmed: true,
         priceTier: 'high',
         priceTbd: false,
         address: 'Via Lago Trasimeno · Pontecagnano',
-        dist: 'Fuori centro · Navetta gratuita per Salerno centro',
+        dist: 'Fuori centro · Navetta gratuita per il centro',
         note: 'Cena ore 20:00 confermata sul sito ufficiale: 140 € adulti, 70 € bambini, vini inclusi.',
         booking: 'online',
         bookingText: 'Sito, WhatsApp o telefono',
         phone: '+39 089 203 004',
         url: 'https://www.hotelolimpico.it/menu-capodanno-cenone-veglione-2027-a-salerno-costiera-amalfitana.htm',
-        cta: 'Menù Capodanno 2027',
+        cta: 'Menù Capodanno',
         extras: []
       },
       {
@@ -678,19 +1402,19 @@
         primaryGroup: 'cenone',
         tags: ['cenone'],
         area: 'car',
-        guide: 'Vista Golfo · Vietri sul Mare',
+        guide: 'Vista Golfo · Vietri',
         priceBadge: 'Cenone 190 €',
         priceConfirmed: true,
         priceTier: 'high',
         priceTbd: false,
         address: 'Via Benedetto Croce · Vietri sul Mare',
-        dist: 'Fuori centro · 5–10 min in auto dal porto di Salerno',
-        note: 'Solo Cenone 31/12 anche senza pernottamento: 190 € adulti (100 € bambini 3–11 anni), acqua e vini selezione inclusi, live show e disco. Pranzo 1/1: 80 €.',
+        dist: 'Fuori centro · 5–10 min in auto dal porto',
+        note: 'Solo Cenone 31/12 anche senza pernottamento: 190 € adulti (100 € bambini 3–11 anni), vini selezione inclusi, live show e disco.',
         booking: 'phone',
         bookingText: 'Telefono o email hotel',
         phone: '089 7633111',
         url: 'https://www.lloydsbaiahotel.it/offerte/capodanno-2027/',
-        cta: 'Offerta Capodanno 2027',
+        cta: 'Offerta 2027',
         extras: []
       },
       {
@@ -705,8 +1429,8 @@
         priceTier: 'high',
         priceTbd: true,
         address: 'Lungomare Clemente Tafuri, 1',
-        dist: 'Sul mare · 450 m dalla Stazione · 20 min P.zza Libertà',
-        note: 'Cenone con musica dal vivo confermato; tariffa solo cena non pubblicata online (chiedere a Reception/Cerimonie).',
+        dist: 'Sul mare · 450 m Stazione · 20 min palco',
+        note: 'Cenone con musica dal vivo confermato; tariffa solo cena non pubblicata online (chiedere a Reception).',
         booking: 'phone',
         bookingText: 'Sito, telefono o WhatsApp',
         phone: '+39 089 7041111',
@@ -727,7 +1451,7 @@
         priceTbd: true,
         address: 'Via Benedetto Croce, 2 · Vietri sul Mare',
         dist: 'Fuori centro · 5–10 min in auto dal porto',
-        note: 'Ristorante stellato separato dalla sala banchetti del Lloyd’s Baia: tariffa del 31/12 non pubblicata online, chiamare.',
+        note: 'Ristorante stellato separato dalla sala del Lloyd’s Baia: tariffa del 31/12 su richiesta telefonica.',
         booking: 'online',
         bookingText: 'Sito ufficiale o telefono',
         phone: '+39 089 7633686',
@@ -757,21 +1481,21 @@
         extras: []
       },
 
-      // RISTORANTI & OSTERIE (PREZZO MEDIO ALLA CARTA VERIFICATO · 31/12 DA CONFERMARE)
+      // RISTORANTI & OSTERIE
       {
         name: 'Pescheria',
         kind: 'Cucina di pesce contemporanea',
         primaryGroup: 'ristorante',
         tags: ['ristorante'],
         area: 'center',
-        guide: 'Guida MICHELIN · 4,5★ Google',
+        guide: 'Guida MICHELIN · 4,5★',
         priceBadge: '~45 € · carta',
         priceConfirmed: false,
         priceTier: 'mid',
         priceTbd: true,
         address: 'Piazza della Libertà, 1',
         dist: 'Direttamente nella piazza del concerto',
-        note: 'Media alla carta 45 € (TheFork). Tariffa Capodanno 2027 non pubblicata (in passato ~120 €); online pieno, chiamare.',
+        note: 'Media alla carta 45 € (TheFork). Tariffa 2027 non pubblicata (in passato ~120 €); online pieno, chiamare.',
         booking: 'phone',
         bookingText: 'TheFork pieno · Chiama',
         phone: '089 9955823',
@@ -788,13 +1512,13 @@
         primaryGroup: 'ristorante',
         tags: ['ristorante'],
         area: 'center',
-        guide: '9,5/10 TheFork · 4,8★ Google',
+        guide: '9,5/10 TheFork · 4,8★',
         priceBadge: '~30 € · carta',
         priceConfirmed: false,
         priceTier: 'mid',
         priceTbd: false,
         address: 'Via Roma, 272',
-        dist: '3 min a piedi da P.zza Libertà e Lungomare',
+        dist: '3 min a piedi da P.zza Libertà e mare',
         note: 'Media alla carta 30 € (TheFork); opzioni senza glutine. Confermare se il 31/12 lavora alla carta o con menù fisso.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
@@ -809,13 +1533,13 @@
         primaryGroup: 'ristorante',
         tags: ['ristorante'],
         area: 'center',
-        guide: 'Guida MICHELIN · 4,5★ Google',
+        guide: 'Guida MICHELIN · 4,5★',
         priceBadge: 'MICHELIN €€€',
         priceConfirmed: false,
         priceTier: 'high',
         priceTbd: true,
         address: 'Corso Giuseppe Garibaldi, 214',
-        dist: 'Parallela al Lungomare · 10 min P.zza Libertà',
+        dist: 'Parallela al Lungomare · 10 min palco',
         note: 'Fascia €€€ sulla Guida MICHELIN 2027. Tariffa del 31/12 non pubblicata online: chiedere via tel. o WhatsApp.',
         booking: 'phone',
         bookingText: 'Telefono o WhatsApp da sito',
@@ -836,8 +1560,8 @@
         priceTier: 'mid',
         priceTbd: true,
         address: 'Via Antonio Mazza, 30',
-        dist: 'Centro storico · 6 min mare · 10 min P.zza Libertà',
-        note: 'Fascia €€ sulla Guida MICHELIN 2027. Tariffa 31/12 non pubblicata online: verificare sul sito o via WhatsApp (+39 328 679 1382).',
+        dist: 'Centro storico · 6 min mare · 10 min palco',
+        note: 'Fascia €€ sulla Guida MICHELIN 2027. Tariffa 31/12 su richiesta dal sito o via WhatsApp (+39 328 679 1382).',
         booking: 'online',
         bookingText: 'Form sito, tel. o WhatsApp',
         phone: '+39 089 995 8437',
@@ -872,13 +1596,13 @@
         primaryGroup: 'ristorante',
         tags: ['ristorante'],
         area: 'center',
-        guide: 'Bib Gourmand MICHELIN · 9,5/10',
+        guide: 'Bib Gourmand · 9,5/10',
         priceBadge: '~30 € · carta',
         priceConfirmed: false,
         priceTier: 'mid',
         priceTbd: false,
         address: 'Via Luigi Guercio, 1',
-        dist: 'Centro / Carmine · 10–12 min dal Lungomare',
+        dist: 'Centro / Carmine · 10–12 min Lungomare',
         note: 'Media alla carta 30 € (TheFork). Costola accessibile di Pescheria; verificare menù e prezzo del 31/12.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
@@ -893,13 +1617,13 @@
         primaryGroup: 'ristorante',
         tags: ['ristorante'],
         area: 'center',
-        guide: '9,6/10 TheFork · 4,7★ Google',
+        guide: '9,6/10 TheFork · 4,7★',
         priceBadge: '~28 € · carta',
         priceConfirmed: false,
         priceTier: 'mid',
         priceTbd: false,
         address: 'Via Velia, 26',
-        dist: 'Centro · 4 min a piedi dal Lungomare Trieste',
+        dist: 'Centro · 4 min a piedi dal Lungomare',
         note: 'Media alla carta 28 € (TheFork); opzioni senza glutine e vegane. Verificare formula del 31/12.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
@@ -920,8 +1644,8 @@
         priceTier: 'mid',
         priceTbd: false,
         address: 'Via dei Canali, 34',
-        dist: 'Centro storico (zona Duomo) · 6 min dal mare',
-        note: 'Dal menù ufficiale: antipasti 9–13 €, primi 12–14 €, secondi 11–15 €, dolci 5–7 €. Verificare apertura e tariffa 31/12.',
+        dist: 'Centro storico (zona Duomo) · 6 min mare',
+        note: 'Menù ufficiale: antipasti 9–13 €, primi 12–14 €, secondi 11–15 €, dolci 5–7 €. Verificare apertura 31/12.',
         booking: 'online',
         bookingText: 'Form sito, tel. o WhatsApp',
         phone: '339 525 2672',
@@ -941,7 +1665,7 @@
         priceTier: 'mid',
         priceTbd: true,
         address: 'Via Antonio Genovese, 28',
-        dist: 'Centro storico (zona Duomo) · 6 min dal mare',
+        dist: 'Centro storico (zona Duomo) · 6 min mare',
         note: 'Nessun listino 31/12 pubblicato online: confermare apertura e prezzo chiamando.',
         booking: 'phone',
         bookingText: 'Solo telefono',
@@ -979,13 +1703,13 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria'],
         area: 'center',
-        guide: '50 Top Pizza · 4,6★ Google',
+        guide: '50 Top Pizza · 4,6★',
         priceBadge: '€€ · carta',
         priceConfirmed: false,
         priceTier: 'mid',
         priceTbd: false,
         address: 'Lungomare Trieste, 218/220',
-        dist: 'Fronte mare · 5 min a piedi da P.zza Libertà',
+        dist: 'Fronte mare · 5 min a piedi dal palco',
         note: 'Fascia pizzeria gourmet leggermente sopra la media cittadina. Confermare sempre l’apertura serale del 31/12.',
         booking: 'online',
         bookingText: 'Form sito o telefono',
@@ -1000,7 +1724,7 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria'],
         area: 'center',
-        guide: '50 Top Pizza · 9,5/10 TheFork',
+        guide: '50 Top Pizza · 9,5/10',
         priceBadge: '~18 € · carta',
         priceConfirmed: false,
         priceTier: 'low',
@@ -1021,7 +1745,7 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria'],
         area: 'center',
-        guide: '9,2/10 TheFork · 4,4★ Google',
+        guide: '9,2/10 TheFork · 4,4★',
         priceBadge: '~15 € · carta',
         priceConfirmed: false,
         priceTier: 'low',
@@ -1042,13 +1766,13 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria'],
         area: 'center',
-        guide: 'Gambero Rosso · 4,3★ Google',
+        guide: 'Gambero Rosso · 4,3★',
         priceBadge: '€ · carta',
         priceConfirmed: false,
         priceTier: 'low',
         priceTbd: false,
         address: 'Via Santa Teresa, 1 (Sant’Anna al Porto)',
-        dist: '2 min a piedi da P.zza Libertà e Santa Teresa',
+        dist: '2 min a piedi da P.zza Libertà e spiaggia',
         note: 'Prezzi da pizzeria artigianale alla carta; confermare apertura del 31/12 sera su WhatsApp o tel.',
         booking: 'phone',
         bookingText: 'Telefono o WhatsApp',
@@ -1063,7 +1787,7 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria', 'walkin', 'altro'],
         area: 'center',
-        guide: 'Gambero Rosso · 8,4/10 TheFork',
+        guide: 'Gambero Rosso · 8,4/10',
         priceBadge: '~26 € · carta',
         priceConfirmed: false,
         priceTier: 'mid',
@@ -1126,7 +1850,7 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria'],
         area: 'center',
-        guide: '4,6★ Google · 8,7/10 TheFork',
+        guide: '4,6★ Google · 8,7/10',
         priceBadge: '~20 € · carta',
         priceConfirmed: false,
         priceTier: 'low',
@@ -1147,7 +1871,7 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria'],
         area: 'car',
-        guide: '3 Spicchi Gambero Rosso · 50 Top Pizza',
+        guide: '3 Spicchi GR · 50 Top Pizza',
         priceBadge: '€ · carta',
         priceConfirmed: false,
         priceTier: 'low',
@@ -1168,7 +1892,7 @@
         primaryGroup: 'pizzeria',
         tags: ['pizzeria'],
         area: 'car',
-        guide: 'Gambero Rosso · 4,5★ Google',
+        guide: 'Gambero Rosso · 4,5★',
         priceBadge: '€ · carta',
         priceConfirmed: false,
         priceTier: 'low',
@@ -1191,13 +1915,13 @@
         primaryGroup: 'walkin',
         tags: ['pizzeria', 'walkin'],
         area: 'center',
-        guide: 'Sede diretta Napoli · 4,2★ Google',
+        guide: 'Sede diretta Napoli · 4,2★',
         priceBadge: '€ · carta',
         priceConfirmed: false,
         priceTier: 'low',
         priceTbd: false,
         address: 'Piazza Sedile di Portanova, 21',
-        dist: 'Sotto l’albero delle Luci · 5 min mare · 10 min palco',
+        dist: 'Sotto l’albero delle Luci · 5 min mare',
         note: 'Non accetta prenotazioni: si fa la fila sul posto. Chiama solo per gli orari del 31/12.',
         booking: 'walkin',
         bookingText: 'Non si prenota',
@@ -1239,7 +1963,7 @@
         priceTier: 'low',
         priceTbd: false,
         address: 'Via Porta Elina, 7 / Piazza Portanova',
-        dist: 'Centro storico · 8 min a piedi da P.zza Libertà',
+        dist: 'Centro storico · 8 min a piedi dal palco',
         note: 'Perfetto per mangiare camminando prima del concerto.',
         booking: 'walkin',
         bookingText: 'Non si prenota',
@@ -1254,13 +1978,13 @@
         primaryGroup: 'walkin',
         tags: ['walkin', 'altro'],
         area: 'center',
-        guide: 'Gambero Rosso · 4,4★ Google',
+        guide: 'Gambero Rosso · 4,4★',
         priceBadge: '€ · street food',
         priceConfirmed: false,
         priceTier: 'low',
         priceTbd: false,
         address: 'Traversa Bove, 12',
-        dist: 'Centro · Tra Via dei Principati e C.so V. Emanuele',
+        dist: 'Centro · Tra Via dei Principati e il Corso',
         note: 'Di solito chiude alle 21:00: ideale per uno spuntino pre-serata.',
         booking: 'walkin',
         bookingText: 'Non si prenota',
@@ -1275,7 +1999,7 @@
         primaryGroup: 'walkin',
         tags: ['walkin', 'altro'],
         area: 'center',
-        guide: 'Storica dal 1868 · Gambero Rosso',
+        guide: 'Storica dal 1868 · GR',
         priceBadge: '€ · banco',
         priceConfirmed: false,
         priceTier: 'low',
@@ -1341,21 +2065,245 @@
       search: '',
       price: 'all',
       booking: 'all',
-      area: 'all'
+      area: 'all',
+      bookings: []
     };
+
+    const STORAGE_KEY = 'salerno_2027_bookings_v1';
+
+    function encodeBookings(list) {
+      try {
+        const json = JSON.stringify(list);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (_) { return ''; }
+    }
+
+    function decodeBookings(str) {
+      try {
+        const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const parsed = JSON.parse(new TextDecoder().decode(bytes));
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) { return []; }
+    }
+
+    function loadBookings() {
+      const hash = window.location.hash || '';
+      const m = hash.match(/p=([A-Za-z0-9_-]+)/);
+      if (m && m[1]) {
+        const fromUrl = decodeBookings(m[1]);
+        if (fromUrl.length) {
+          state.bookings = fromUrl;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bookings)); } catch (_) {}
+          return;
+        }
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.bookings = parsed;
+        }
+      } catch (_) {}
+    }
+
+    function persistBookings() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bookings)); } catch (_) {}
+      const hash = state.bookings.length ? `#p=${encodeBookings(state.bookings)}` : '';
+      try {
+        history.replaceState(null, '', hash || window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function normalize(str) {
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    async function copyUpdatedUrl() {
+      persistBookings();
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast('Link aggiornato copiato!');
+    }
+
+    // Populate Venue Select in Booking Form
+    function populateVenueSelect() {
+      const sel = document.getElementById('bVenueSelect');
+      sel.innerHTML = VENUES.map(v => `<option value="${escapeHTML(v.name)}">${escapeHTML(v.name)}</option>`).join('')
+        + `<option value="__other__">Altro locale non in elenco...</option>`;
+    }
+
+    function renderBookingsUI() {
+      const count = state.bookings.length;
+      const topBadge = document.getElementById('topBookingsCount');
+      const mnavBadge = document.getElementById('mnavBadge');
+      topBadge.textContent = String(count);
+      topBadge.classList.toggle('hidden', count === 0);
+      mnavBadge.textContent = String(count);
+      mnavBadge.classList.toggle('hidden', count === 0);
+
+      // Banner on main page
+      const bannerWrap = document.getElementById('bookingsBannerWrap');
+      const bannerList = document.getElementById('bookingsBannerList');
+      bannerWrap.classList.toggle('hidden', count === 0);
+
+      bannerList.innerHTML = state.bookings.map(b => `
+        <div class="booking-mini">
+          <div style="min-width:0;">
+            <p class="booking-mini-venue">${escapeHTML(b.venue)}</p>
+            <p class="booking-mini-meta">
+              <strong>${escapeHTML(b.surname)}</strong> · ${escapeHTML(b.date)} alle <strong>${escapeHTML(b.time)}</strong> · ${escapeHTML(b.guests)} pers.${b.phone ? ` · ${escapeHTML(b.phone)}` : ''}
+            </p>
+            ${b.notes ? `<p class="booking-mini-meta" style="margin-top:2px;">${escapeHTML(b.notes)}</p>` : ''}
+          </div>
+          <button type="button" class="booking-mini-del" data-del-booking="${escapeHTML(b.id)}" aria-label="Rimuovi prenotazione">✕</button>
+        </div>
+      `).join('');
+
+      bannerList.querySelectorAll('[data-del-booking]').forEach(btn => {
+        btn.addEventListener('click', () => deleteBooking(btn.getAttribute('data-del-booking')));
+      });
+
+      // Modal items
+      const modalItems = document.getElementById('bookingsModalItems');
+      if (!count) {
+        modalItems.innerHTML = `
+          <div style="text-align:center; padding:24px 8px; color:var(--ink-soft);">
+            <p style="margin:0 0 6px; font-weight:600; color:var(--ink);">Nessuna prenotazione salvata</p>
+            <p style="margin:0; font-size:13px;">Aggiungi un tavolo prenotato con cognome, orario, numero di persone e telefono.</p>
+          </div>
+        `;
+      } else {
+        modalItems.innerHTML = state.bookings.map(b => `
+          <div class="booking-item">
+            <div class="booking-item-top">
+              <h3 class="booking-item-name">${escapeHTML(b.venue)}</h3>
+              <button type="button" class="booking-mini-del" data-del-booking="${escapeHTML(b.id)}">Rimuovi</button>
+            </div>
+            <div class="booking-item-details">
+              <span><strong>A nome:</strong> ${escapeHTML(b.surname)}</span>
+              <span><strong>Quando:</strong> ${escapeHTML(b.date)} · ${escapeHTML(b.time)}</span>
+              <span><strong>Persone:</strong> ${escapeHTML(b.guests)}</span>
+              ${b.phone ? `<span><strong>Tel:</strong> <a href="tel:${escapeHTML(b.phone).replace(/[^+\d]/g, '')}" style="text-decoration:underline;">${escapeHTML(b.phone)}</a></span>` : ''}
+            </div>
+            ${b.notes ? `<div style="font-size:12.5px; color:var(--ink-soft); padding-top:6px; border-top:1px solid var(--line);">${escapeHTML(b.notes)}</div>` : ''}
+          </div>
+        `).join('');
+
+        modalItems.querySelectorAll('[data-del-booking]').forEach(btn => {
+          btn.addEventListener('click', () => deleteBooking(btn.getAttribute('data-del-booking')));
+        });
+      }
+    }
+
+    function deleteBooking(id) {
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      persistBookings();
+      render();
+      showToast('Prenotazione rimossa');
+    }
+
+    function renderFilterSheetChips() {
+      const renderGroup = (elId, options, key) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = options.map(o => `
+          <button type="button" class="choice-chip" data-key="${key}" data-val="${o.id}" aria-pressed="${state[key] === o.id ? 'true' : 'false'}">
+            ${o.label}
+          </button>
+        `).join('');
+        el.querySelectorAll('.choice-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state[key] = btn.getAttribute('data-val');
+            renderFilterSheetChips();
+            render();
+          });
+        });
+      };
+      renderGroup('priceChips', PRICE_OPTIONS, 'price');
+      renderGroup('bookingChips', BOOKING_OPTIONS, 'booking');
+      renderGroup('areaChips', AREA_OPTIONS, 'area');
+    }
+
+    function renderActiveChips() {
+      const chips = [];
+      if (state.price !== 'all') {
+        const lbl = PRICE_OPTIONS.find(o => o.id === state.price)?.label;
+        chips.push({ key: 'price', label: lbl });
+      }
+      if (state.booking !== 'all') {
+        const lbl = BOOKING_OPTIONS.find(o => o.id === state.booking)?.label;
+        chips.push({ key: 'booking', label: lbl });
+      }
+      if (state.area !== 'all') {
+        const lbl = AREA_OPTIONS.find(o => o.id === state.area)?.label;
+        chips.push({ key: 'area', label: lbl });
+      }
+
+      const btn = document.getElementById('openFiltersBtn');
+      const badge = document.getElementById('filterBadge');
+      btn.classList.toggle('has-active', chips.length > 0);
+      badge.classList.toggle('hidden', chips.length === 0);
+      badge.textContent = String(chips.length);
+
+      const container = document.getElementById('activeChips');
+      if (!chips.length) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+      container.classList.remove('hidden');
+      container.innerHTML = chips.map(c => `
+        <button type="button" class="active-chip" data-clear-key="${c.key}">
+          <span>${c.label}</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      `).join('') + `<button type="button" id="inlineClearFilters" class="clear-link">Azzera</button>`;
+
+      container.querySelectorAll('[data-clear-key]').forEach(el => {
+        el.addEventListener('click', () => {
+          state[el.getAttribute('data-clear-key')] = 'all';
+          render();
+        });
+      });
+      document.getElementById('inlineClearFilters').addEventListener('click', resetFilters);
+    }
 
     function renderTabs() {
       const container = document.getElementById('categoryTabs');
       container.innerHTML = CATEGORIES.map(c => `
-        <button
-          type="button"
-          role="tab"
-          class="tab"
-          data-cat="${c.id}"
-          aria-selected="${state.category === c.id ? 'true' : 'false'}"
-        >${c.label}</button>
+        <button type="button" role="tab" class="tab" data-cat="${c.id}" aria-selected="${state.category === c.id ? 'true' : 'false'}">
+          ${c.label}
+        </button>
       `).join('');
-
       container.querySelectorAll('.tab').forEach(btn => {
         btn.addEventListener('click', () => {
           state.category = btn.getAttribute('data-cat');
@@ -1369,32 +2317,55 @@
       const statusClass = v.booking === 'online' ? 'status-online' : v.booking === 'phone' ? 'status-phone' : 'status-walkin';
       const telHref = v.phone ? `tel:${v.phone.replace(/[^+\d]/g, '')}` : '';
       const badgeClass = v.priceConfirmed ? 'tag-price' : 'tag-carta';
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + v.address + ' Salerno')}`;
+      const matchedBooking = state.bookings.find(b => normalize(b.venue) === normalize(v.name));
 
       return `
-        <article class="card">
+        <article class="card ${matchedBooking ? 'is-booked' : ''}">
           <div>
+            ${matchedBooking ? `
+              <div class="card-booked-strip">
+                <span>✓ ${escapeHTML(matchedBooking.surname)} · ${escapeHTML(matchedBooking.date)} ${escapeHTML(matchedBooking.time)} · ${escapeHTML(matchedBooking.guests)} pers.</span>
+              </div>
+            ` : ''}
+
             <div class="card-meta">
               <span class="tag-guide">${v.guide}</span>
               <span class="${badgeClass}">${v.priceBadge}</span>
             </div>
+
             <h3 class="card-name">${v.name}</h3>
             <p class="card-kind">${v.kind}</p>
-            <p class="card-loc">${v.address}</p>
+
+            <a class="loc-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">
+              <svg class="loc-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <span>${v.address}</span>
+            </a>
             <p class="card-dist">${v.dist}</p>
+
             ${v.note ? `<p class="card-note">${v.note}</p>` : ''}
           </div>
 
           <div class="card-foot">
-            <div class="booking-row">
-              <span class="status ${statusClass}">
-                <span class="dot ${dotClass}" aria-hidden="true"></span>
-                ${v.bookingText}
-              </span>
-            </div>
+            <span class="status ${statusClass}">
+              <span class="dot ${dotClass}" aria-hidden="true"></span>
+              ${v.bookingText}
+            </span>
+
             <div class="actions">
               <a class="btn-primary" href="${v.url}" target="_blank" rel="noopener noreferrer">${v.cta} ↗</a>
-              ${v.phone ? `<a class="btn-tel" href="${telHref}">${v.phone}</a>` : ''}
+              ${v.phone ? `<a class="btn-ghost" href="${telHref}">${v.phone}</a>` : ''}
+              <button
+                type="button"
+                class="btn-ghost ${matchedBooking ? 'btn-booked' : ''}"
+                data-book-venue="${escapeHTML(v.name)}"
+                data-book-phone="${escapeHTML(v.phone)}"
+              >${matchedBooking ? 'Prenotato ✓' : '+ Segna'}</button>
             </div>
+
             ${v.extras.length ? `
               <div class="sub-links">
                 ${v.extras.map(e => `<a href="${e.url}" target="_blank" rel="noopener noreferrer">${e.label} ↗</a>`).join('')}
@@ -1405,15 +2376,9 @@
       `;
     }
 
-    function normalize(str) {
-      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function render() {
-      renderTabs();
+    function getFiltered() {
       const q = normalize(state.search.trim());
-
-      const filtered = VENUES.filter(v => {
+      return VENUES.filter(v => {
         if (state.category !== 'all' && !v.tags.includes(state.category)) return false;
         if (q && !normalize(v.name).includes(q)) return false;
         if (state.price === 'nye' && !v.priceConfirmed) return false;
@@ -1423,28 +2388,26 @@
         if (state.area !== 'all' && v.area !== state.area) return false;
         return true;
       });
+    }
+
+    function render() {
+      renderTabs();
+      renderActiveChips();
+      renderBookingsUI();
+
+      const filtered = getFiltered();
+      document.getElementById('applyFiltersBtn').textContent =
+        filtered.length === 1 ? 'Mostra 1 locale' : `Mostra ${filtered.length} locali`;
 
       const content = document.getElementById('content');
-
       if (!filtered.length) {
         content.innerHTML = `
           <div class="empty">
             <p>Nessun locale corrisponde ai filtri selezionati.</p>
-            <button type="button" id="resetBtn">Mostra tutti i locali</button>
+            <button type="button" id="emptyResetBtn" class="pill-btn pill-btn-dark">Azzera tutti i filtri</button>
           </div>
         `;
-        document.getElementById('resetBtn').addEventListener('click', () => {
-          state.category = 'all';
-          state.search = '';
-          state.price = 'all';
-          state.booking = 'all';
-          state.area = 'all';
-          document.getElementById('searchInput').value = '';
-          document.getElementById('priceFilter').value = 'all';
-          document.getElementById('bookingFilter').value = 'all';
-          document.getElementById('areaFilter').value = 'all';
-          render();
-        });
+        document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
         return;
       }
 
@@ -1458,9 +2421,7 @@
                 <h2 class="chapter-title">${ch.title}</h2>
                 <p class="chapter-sub">${ch.sub}</p>
               </div>
-              <div class="grid">
-                ${items.map(cardHTML).join('')}
-              </div>
+              <div class="grid">${items.map(cardHTML).join('')}</div>
             </section>
           `;
         }).join('');
@@ -1472,31 +2433,168 @@
               <h2 class="chapter-title">${ch.title}</h2>
               <p class="chapter-sub">${filtered.length} ${filtered.length === 1 ? 'indirizzo' : 'indirizzi'}</p>
             </div>
-            <div class="grid">
-              ${filtered.map(cardHTML).join('')}
-            </div>
+            <div class="grid">${filtered.map(cardHTML).join('')}</div>
           </section>
         `;
       }
+
+      content.querySelectorAll('[data-book-venue]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openBookingsSheet('add', btn.getAttribute('data-book-venue'), btn.getAttribute('data-book-phone'));
+        });
+      });
     }
 
+    function resetFilters() {
+      state.price = 'all';
+      state.booking = 'all';
+      state.area = 'all';
+      renderFilterSheetChips();
+      render();
+    }
+
+    function resetAll() {
+      state.category = 'all';
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      resetFilters();
+    }
+
+    // Sheet helpers
+    function openSheet(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSheet(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+      document.getElementById('mnavExplore').classList.add('active');
+      document.getElementById('mnavBookings').classList.remove('active');
+    }
+
+    function setBookingsSubTab(tab) {
+      const isAdd = tab === 'add';
+      document.getElementById('subTabList').setAttribute('aria-selected', isAdd ? 'false' : 'true');
+      document.getElementById('subTabAdd').setAttribute('aria-selected', isAdd ? 'true' : 'false');
+      document.getElementById('bookingsListView').classList.toggle('hidden', isAdd);
+      document.getElementById('bookingForm').classList.toggle('hidden', !isAdd);
+      document.getElementById('bookingsSheetFoot').classList.toggle('hidden', isAdd);
+    }
+
+    function openBookingsSheet(mode = 'list', prefillVenue = '', prefillPhone = '') {
+      renderBookingsUI();
+      setBookingsSubTab(mode);
+      if (mode === 'add') {
+        const sel = document.getElementById('bVenueSelect');
+        if (prefillVenue) {
+          sel.value = prefillVenue;
+          document.getElementById('bCustomVenueWrap').classList.add('hidden');
+          document.getElementById('bPhone').value = prefillPhone || '';
+        }
+      }
+      openSheet('bookingsSheet');
+      if (mode === 'list') {
+        document.getElementById('mnavBookings').classList.add('active');
+        document.getElementById('mnavExplore').classList.remove('active');
+      }
+    }
+
+    // Event bindings
     document.getElementById('searchInput').addEventListener('input', e => {
       state.search = e.target.value;
       render();
     });
-    document.getElementById('priceFilter').addEventListener('change', e => {
-      state.price = e.target.value;
-      render();
+
+    document.getElementById('openFiltersBtn').addEventListener('click', () => {
+      renderFilterSheetChips();
+      openSheet('filterSheet');
     });
-    document.getElementById('bookingFilter').addEventListener('change', e => {
-      state.booking = e.target.value;
-      render();
+    document.getElementById('applyFiltersBtn').addEventListener('click', () => closeSheet('filterSheet'));
+    document.getElementById('resetFiltersSheetBtn').addEventListener('click', resetFilters);
+
+    document.getElementById('topBookingsBtn').addEventListener('click', () => openBookingsSheet('list'));
+    document.getElementById('topAddBookingBtn').addEventListener('click', () => openBookingsSheet('add'));
+    document.getElementById('bannerManageBtn').addEventListener('click', () => openBookingsSheet('list'));
+    document.getElementById('bannerCopyLinkBtn').addEventListener('click', copyUpdatedUrl);
+    document.getElementById('copyLinkBookingsBtn').addEventListener('click', copyUpdatedUrl);
+    document.getElementById('switchToAddBtn').addEventListener('click', () => setBookingsSubTab('add'));
+
+    document.getElementById('mnavExplore').addEventListener('click', () => {
+      closeSheet('bookingsSheet');
+      closeSheet('filterSheet');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    document.getElementById('areaFilter').addEventListener('change', e => {
-      state.area = e.target.value;
-      render();
+    document.getElementById('mnavBookings').addEventListener('click', () => openBookingsSheet('list'));
+    document.getElementById('mnavAdd').addEventListener('click', () => openBookingsSheet('add'));
+
+    document.getElementById('subTabList').addEventListener('click', () => setBookingsSubTab('list'));
+    document.getElementById('subTabAdd').addEventListener('click', () => setBookingsSubTab('add'));
+
+    document.getElementById('bVenueSelect').addEventListener('change', e => {
+      const val = e.target.value;
+      const isOther = val === '__other__';
+      document.getElementById('bCustomVenueWrap').classList.toggle('hidden', !isOther);
+      if (!isOther) {
+        const found = VENUES.find(v => v.name === val);
+        if (found && found.phone && !document.getElementById('bPhone').value.trim()) {
+          document.getElementById('bPhone').value = found.phone;
+        }
+      }
     });
 
+    document.getElementById('guestsMinus').addEventListener('click', () => {
+      const inp = document.getElementById('bGuests');
+      inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+    });
+    document.getElementById('guestsPlus').addEventListener('click', () => {
+      const inp = document.getElementById('bGuests');
+      inp.value = Math.min(50, (parseInt(inp.value, 10) || 1) + 1);
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const selVal = document.getElementById('bVenueSelect').value;
+      const venue = selVal === '__other__'
+        ? document.getElementById('bCustomVenue').value.trim()
+        : selVal;
+      const surname = document.getElementById('bSurname').value.trim();
+      const date = document.getElementById('bDate').value;
+      const time = document.getElementById('bTime').value;
+      const guests = Math.max(1, parseInt(document.getElementById('bGuests').value, 10) || 1);
+      const phone = document.getElementById('bPhone').value.trim();
+      const notes = document.getElementById('bNotes').value.trim();
+
+      if (!venue || !surname || !time) return;
+
+      state.bookings.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        venue, surname, date, time, guests, phone, notes
+      });
+      persistBookings();
+      render();
+      e.target.reset();
+      document.getElementById('bTime').value = '20:30';
+      document.getElementById('bGuests').value = '4';
+      document.getElementById('bCustomVenueWrap').classList.add('hidden');
+      setBookingsSubTab('list');
+      showToast('Prenotazione aggiunta!');
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeSheet(btn.getAttribute('data-close')));
+    });
+    document.querySelectorAll('.sheet-overlay').forEach(ov => {
+      ov.addEventListener('click', e => { if (e.target === ov) closeSheet(ov.id); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeSheet('filterSheet');
+        closeSheet('bookingsSheet');
+      }
+    });
+
+    populateVenueSelect();
+    loadBookings();
     render();
   </script>
 </body>
