@@ -192,6 +192,7 @@
 
     .select-group {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
@@ -495,6 +496,12 @@
     <div class="filter-inner">
       <div class="tabs" role="tablist" id="categoryTabs"></div>
       <div class="select-group">
+        <select id="priceFilter" class="mini-select" aria-label="Filtra per prezzo">
+          <option value="all">Prezzo: tutti</option>
+          <option value="low">€ · Fino a 25 €</option>
+          <option value="mid">€€ · 25–60 €</option>
+          <option value="high">€€€ · Oltre 60 € / Cenoni</option>
+        </select>
         <select id="bookingFilter" class="mini-select" aria-label="Filtra per prenotazione">
           <option value="all">Prenotazione: tutte</option>
           <option value="online">Prenotazione online</option>
@@ -1183,8 +1190,48 @@
       }
     ];
 
+    const TIER_SYMBOL = { low: '€', mid: '€€', high: '€€€' };
+    const PRICE_TIERS = {
+      'Suscettibile Salerno': 'high',
+      'Controvento Braceria di Mare': 'high',
+      'Cucina Uvenude (Social Table)': 'high',
+      'Vicolo della Neve': 'high',
+      'Grand Hotel Salerno': 'high',
+      'Re Maurì': 'high',
+      'Hotel Olimpico': 'high',
+      'Villa Gloria': 'high',
+      'Pescheria': 'high',
+      'Terraferma': 'mid',
+      'Casamare': 'high',
+      'Hydra – Fine Food & Wine Cellar': 'high',
+      'Ristorante La Conchiglia': 'mid',
+      'Bistrot di Pescheria': 'mid',
+      'Manteca – Risotti e Gnocchi': 'mid',
+      'Osteria Canali': 'mid',
+      'Ristorante Cicirinella': 'mid',
+      'Ristorante del Centro Storico': 'mid',
+      'Pizzeria Giagiù': 'low',
+      'Daniele Gourmet – Salerno': 'low',
+      'Gli Esposito Pizzeria': 'low',
+      'Resilienza': 'low',
+      'Spunzillo': 'low',
+      'Pizzeria Criscemunno': 'low',
+      'Ristorante Pizzeria Quanto Basta': 'low',
+      'Pizzium – Salerno': 'low',
+      'Pizzeria Màdia': 'low',
+      'Carminuccio a Mariconda': 'low',
+      'L’Antica Pizzeria Da Michele': 'low',
+      'Pizzeria Errico Porzio Salerno': 'low',
+      'Pizzaportafoglio & Fessarie': 'low',
+      'Friggitoria Sabatino': 'low',
+      'Antica Dolceria Pantaleone 1868': 'low',
+      'Botteghelle 65': 'mid',
+      'Al Dente Spaghetteria': 'low'
+    };
+
     const state = {
       category: 'all',
+      price: 'all',
       booking: 'all',
       area: 'all'
     };
@@ -1213,13 +1260,14 @@
       const dotClass = v.booking === 'online' ? 'dot-online' : v.booking === 'phone' ? 'dot-phone' : 'dot-walkin';
       const statusClass = v.booking === 'online' ? 'status-online' : v.booking === 'phone' ? 'status-phone' : 'status-walkin';
       const telHref = v.phone ? `tel:${v.phone.replace(/[^+\d]/g, '')}` : '';
+      const tier = PRICE_TIERS[v.name] || 'mid';
 
       return `
         <article class="card">
           <div>
             <div class="card-meta">
               <span class="tag-guide">${v.guide}</span>
-              ${v.price ? `<span class="tag-price">${v.price}</span>` : ''}
+              ${v.price ? `<span class="tag-price">${v.price}</span>` : `<span class="tag-rating">${TIER_SYMBOL[tier]}</span>`}
             </div>
             <h3 class="card-name">${v.name}</h3>
             <p class="card-kind">${v.kind}</p>
@@ -1253,6 +1301,7 @@
       renderTabs();
       const filtered = VENUES.filter(v => {
         if (state.category !== 'all' && !v.tags.includes(state.category)) return false;
+        if (state.price !== 'all' && PRICE_TIERS[v.name] !== state.price) return false;
         if (state.booking !== 'all' && v.booking !== state.booking) return false;
         if (state.area !== 'all' && v.area !== state.area) return false;
         return true;
@@ -1269,8 +1318,10 @@
         `;
         document.getElementById('resetBtn').addEventListener('click', () => {
           state.category = 'all';
+          state.price = 'all';
           state.booking = 'all';
           state.area = 'all';
+          document.getElementById('priceFilter').value = 'all';
           document.getElementById('bookingFilter').value = 'all';
           document.getElementById('areaFilter').value = 'all';
           render();
@@ -1310,6 +1361,10 @@
       }
     }
 
+    document.getElementById('priceFilter').addEventListener('change', e => {
+      state.price = e.target.value;
+      render();
+    });
     document.getElementById('bookingFilter').addEventListener('change', e => {
       state.booking = e.target.value;
       render();
