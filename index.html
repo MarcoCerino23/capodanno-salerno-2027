@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Capodanno a Salerno — Guida 2027</title>
-  <meta name="description" content="I migliori posti dove cenare a Salerno a Capodanno: cenoni confermati, ristoranti, pizzerie prenotabili, locali senza prenotazione e street food." />
+  <meta name="description" content="I migliori posti dove cenare a Salerno a Capodanno: cenoni confermati con prezzi reali, ristoranti, pizzerie prenotabili, locali senza prenotazione e street food." />
   <meta property="og:title" content="Capodanno a Salerno — Guida 2027" />
-  <meta property="og:description" content="Cenoni del 31 dicembre, ristoranti, pizzerie prenotabili e locali senza prenotazione scelti per posizione centro-mare e recensioni." />
+  <meta property="og:description" content="Cenoni del 31 dicembre con prezzi verificati, ristoranti, pizzerie prenotabili e locali senza prenotazione scelti per posizione centro-mare e recensioni." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,9 +23,8 @@
       --line-strong: rgba(19, 32, 40, 0.18);
       --sea: #144d5c;
       --sea-hover: #0e3a46;
-      --sea-soft: rgba(20, 77, 92, 0.08);
       --terracotta: #a64b2a;
-      --terracotta-soft: rgba(166, 75, 42, 0.09);
+      --terracotta-soft: rgba(166, 75, 42, 0.10);
       --green: #1d6b4b;
       --amber: #9a570c;
       --serif: "Fraunces", Georgia, "Times New Roman", serif;
@@ -45,7 +44,7 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    button, select { font: inherit; color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
 
     /* Hero */
     .hero {
@@ -78,7 +77,7 @@
       font-size: 16px;
       line-height: 1.6;
       color: var(--ink-soft);
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 0 28px;
     }
 
@@ -141,7 +140,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(250, 248, 244, 0.92);
+      background: rgba(250, 248, 244, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
@@ -156,9 +155,7 @@
       gap: 10px;
     }
     @media (min-width: 768px) {
-      .filter-inner {
-        padding: 13px 32px;
-      }
+      .filter-inner { padding: 13px 32px; }
     }
     .tabs {
       display: flex;
@@ -186,13 +183,31 @@
       color: #ffffff;
     }
 
-    .select-group {
+    .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
     }
+    .mini-search {
+      width: 100%;
+      max-width: 240px;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237d8b94' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 7px 14px 7px 34px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+    @media (max-width: 560px) {
+      .mini-search { max-width: none; }
+    }
+    .mini-search::placeholder { color: var(--ink-faint); font-weight: 400; }
+    .mini-search:focus, .mini-search:hover { border-color: var(--ink); }
+
     .mini-select {
       appearance: none;
       -webkit-appearance: none;
@@ -302,9 +317,12 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .tag-rating {
+    .tag-carta {
       font-weight: 600;
       color: var(--ink-soft);
+      background: var(--surface-warm);
+      padding: 2px 9px;
+      border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -473,7 +491,7 @@
     <div class="hero-kicker">Salerno · 31 Dicembre 2026</div>
     <h1>Dove mangiare a Capodanno a Salerno</h1>
     <p class="hero-lead">
-      Una selezione essenziale dei migliori locali della città: cenoni confermati, ristoranti sul mare, pizzerie prenotabili e posti dove entrare senza prenotazione.
+      Cenoni confermati con prezzo pubblicato, ristoranti sul mare, pizzerie prenotabili e locali senza prenotazione. Dove è indicato «carta», il prezzo è la media abituale: verifica sempre l’eventuale menù fisso del 31/12.
     </p>
 
     <div class="event-strip">
@@ -491,12 +509,15 @@
   <nav class="filter-shell" aria-label="Filtri guida">
     <div class="filter-inner">
       <div class="tabs" role="tablist" id="categoryTabs"></div>
-      <div class="select-group">
+      <div class="controls-row">
+        <input id="searchInput" type="search" class="mini-search" placeholder="Cerca per nome..." aria-label="Cerca locale per nome" />
         <select id="priceFilter" class="mini-select" aria-label="Filtra per prezzo">
           <option value="all">Prezzo: tutti</option>
-          <option value="low">€ · Fino a 25 €</option>
-          <option value="mid">€€ · 25–60 €</option>
-          <option value="high">€€€ · Oltre 60 € / Cenoni</option>
+          <option value="nye">Cenone 31/12 confermato (78–190 €)</option>
+          <option value="low">Fino a 25 € (alla carta)</option>
+          <option value="mid">25–60 € (alla carta)</option>
+          <option value="high">Oltre 60 € · Cenoni &amp; Fine dining</option>
+          <option value="tbd">31/12 su richiesta</option>
         </select>
         <select id="bookingFilter" class="mini-select" aria-label="Filtra per prenotazione">
           <option value="all">Prenotazione: tutte</option>
@@ -516,7 +537,7 @@
   <main class="main" id="content"></main>
 
   <footer>
-    <span>Indirizzi, link ufficiali, telefoni e prezzi dei cenoni verificati a dicembre 2026.</span>
+    <span>Prezzi dei cenoni 2027 e medie alla carta verificati su siti ufficiali, TheFork e Guida MICHELIN a dicembre 2026.</span>
     <a href="https://cultura.comune.salerno.it/eventi/capodanno-in-piazza/" target="_blank" rel="noopener noreferrer">Comune di Salerno · Capodanno in Piazza</a>
   </footer>
 
@@ -531,15 +552,81 @@
     ];
 
     const CHAPTERS = [
-      { id: 'cenone', title: 'Cenoni di Capodanno confermati', sub: 'Menù dedicati del 31 dicembre in centro-mare e dintorni' },
-      { id: 'ristorante', title: 'Ristoranti e Osterie', sub: 'I migliori indirizzi sul mare e nel centro storico (su prenotazione)' },
-      { id: 'pizzeria', title: 'Pizzerie su prenotazione', sub: 'Dal Lungomare alle migliori insegne premiate in città' },
+      { id: 'cenone', title: 'Cenoni di Capodanno 2027', sub: 'Locali con serata del 31 dicembre confermata (prezzo pubblicato o su richiesta)' },
+      { id: 'ristorante', title: 'Ristoranti e Osterie', sub: 'I migliori indirizzi centro-mare (prezzo medio alla carta · verificare tariffa 31/12)' },
+      { id: 'pizzeria', title: 'Pizzerie su prenotazione', sub: 'Dal Lungomare alle insegne più premiate (verificare sempre apertura serale 31/12)' },
       { id: 'walkin', title: 'Dove non si prenota', sub: 'Pizzerie storiche walk-in, street food e pasticceria' },
       { id: 'altro', title: 'Enoteche e Spaghetterie', sub: 'Alternative informali di qualità in pieno centro' }
     ];
 
+    // priceConfirmed: true => official published 31/12/2026 Capodanno price
+    // priceTier: 'low' (<=25 € alla carta), 'mid' (25-60 € alla carta), 'high' (>60 € / Cenoni / Stellati)
+    // priceTbd: true => confirmed NYE event or fine dining whose 31/12 rate is only on request
     const VENUES = [
-      // CENONI CONFERMATI
+      // CENONI DI CAPODANNO 2027
+      {
+        name: 'Controvento Braceria di Mare',
+        kind: 'Pesce, crudi e brace affacciati sul porto',
+        primaryGroup: 'cenone',
+        tags: ['cenone', 'ristorante'],
+        area: 'center',
+        guide: 'Top 10 Salerno · 9,7/10 TheFork',
+        priceBadge: 'Cenone 78 €',
+        priceConfirmed: true,
+        priceTier: 'high',
+        priceTbd: false,
+        address: 'Via Porto, 31 (parcheggio gratuito)',
+        dist: 'Porto · 5 min a piedi da P.zza Libertà',
+        note: 'Cenone 31/12 confermato su TheFork a 78 €/persona (Pranzo 1° gennaio 60 €; media alla carta ~32 €).',
+        booking: 'online',
+        bookingText: 'Online su TheFork o tel.',
+        phone: '089 221559',
+        url: 'https://www.thefork.it/ristorante/controvento-braceria-di-mare-r826327',
+        cta: 'Prenota su TheFork',
+        extras: []
+      },
+      {
+        name: 'Vicolo della Neve',
+        kind: 'Storica osteria e pizzeria salernitana',
+        primaryGroup: 'cenone',
+        tags: ['cenone', 'ristorante', 'pizzeria'],
+        area: 'center',
+        guide: 'Gambero Rosso · 9,2/10 TheFork',
+        priceBadge: 'Cenone 95 €',
+        priceConfirmed: true,
+        priceTier: 'high',
+        priceTbd: false,
+        address: 'Vicolo della Neve, 22/24',
+        dist: 'Centro storico · 5 min mare · 7 min P.zza Libertà',
+        note: 'Menù Vigilia di Capodanno 95 €/persona su TheFork (Pranzo 1/1 55 €). Online pieno: chiamare per disdette.',
+        booking: 'phone',
+        bookingText: 'Online pieno · Chiama',
+        phone: '089 7012684',
+        url: 'https://www.thefork.it/ristorante/vicolo-della-neve-r849252',
+        cta: 'Menù su TheFork',
+        extras: []
+      },
+      {
+        name: 'Cucina Uvenude (Social Table)',
+        kind: 'Cucina contemporanea e grandi vini',
+        primaryGroup: 'cenone',
+        tags: ['cenone', 'ristorante'],
+        area: 'center',
+        guide: 'Famiglia Uvenude (Gambero Rosso)',
+        priceBadge: 'Cenone 145 €',
+        priceConfirmed: true,
+        priceTier: 'high',
+        priceTbd: false,
+        address: 'Via Roma, 17',
+        dist: 'Centro-mare · 6–8 min da P.zza Libertà',
+        note: 'Cenone di San Silvestro a 145 €/persona su TheFork (verificare lo slot esatto del 31/12 in prenotazione).',
+        booking: 'online',
+        bookingText: 'Online su TheFork',
+        phone: '',
+        url: 'https://www.thefork.it/ristorante/cucina-uvenude-social-table-r865150',
+        cta: 'Prenota su TheFork',
+        extras: [{ label: 'Gambero Rosso', url: 'https://www.gamberorosso.it/attualita/dove-mangiare-salerno/' }]
+      },
       {
         name: 'Suscettibile Salerno',
         kind: 'Fine dining di mare e Cilento',
@@ -547,10 +634,13 @@
         tags: ['cenone', 'ristorante'],
         area: 'center',
         guide: 'Guida MICHELIN · 9,5/10 TheFork',
-        price: 'Cenone 150 €',
+        priceBadge: 'Cenone 150 €',
+        priceConfirmed: true,
+        priceTier: 'high',
+        priceTbd: false,
         address: 'Via dei Principati, 45',
         dist: 'Centro · 10 min dal Lungomare · 18 min da P.zza Libertà',
-        note: 'Cenone del 31/12 ore 21:00 e Aperitivo di fine anno in corte.',
+        note: 'Cenone del 31/12 alle 21:00 a 150 €/persona su TheFork + Aperitivo di fine anno in corte il 31/12.',
         booking: 'online',
         bookingText: 'Online (TheFork / sito) o tel.',
         phone: '+39 392 177 9907',
@@ -562,70 +652,61 @@
         ]
       },
       {
-        name: 'Controvento Braceria di Mare',
-        kind: 'Pesce, crudi e brace affacciati sul porto',
+        name: 'Hotel Olimpico',
+        kind: 'Cenone e Veglione 2027 con navetta gratuita',
         primaryGroup: 'cenone',
-        tags: ['cenone', 'ristorante'],
-        area: 'center',
-        guide: 'Top 10 Salerno · 9,7/10 TheFork',
-        price: 'Cenone 78 €',
-        address: 'Via Porto, 31 (parcheggio gratuito)',
-        dist: 'Porto · 5 min a piedi da P.zza Libertà',
-        note: 'Cenone del 31 dicembre a 78 €/persona; pranzo del 1° gennaio a 60 €.',
+        tags: ['cenone'],
+        area: 'car',
+        guide: 'Cenone 2027 confermato · Vini inclusi',
+        priceBadge: 'Cenone 140 €',
+        priceConfirmed: true,
+        priceTier: 'high',
+        priceTbd: false,
+        address: 'Via Lago Trasimeno · Pontecagnano',
+        dist: 'Fuori centro · Navetta gratuita per Salerno centro',
+        note: 'Cena ore 20:00 confermata sul sito ufficiale: 140 € adulti, 70 € bambini, vini inclusi.',
         booking: 'online',
-        bookingText: 'Online su TheFork o tel.',
-        phone: '089 221559',
-        url: 'https://www.thefork.it/ristorante/controvento-braceria-di-mare-r826327',
-        cta: 'Prenota su TheFork',
+        bookingText: 'Sito, WhatsApp o telefono',
+        phone: '+39 089 203 004',
+        url: 'https://www.hotelolimpico.it/menu-capodanno-cenone-veglione-2027-a-salerno-costiera-amalfitana.htm',
+        cta: 'Menù Capodanno 2027',
         extras: []
       },
       {
-        name: 'Cucina Uvenude (Social Table)',
-        kind: 'Cucina contemporanea e grandi vini',
+        name: 'Lloyd’s Baia Hotel',
+        kind: 'Cenone di San Silvestro con live show e DJ set',
         primaryGroup: 'cenone',
-        tags: ['cenone', 'ristorante'],
-        area: 'center',
-        guide: 'Famiglia Uvenude (Gambero Rosso)',
-        price: 'Cenone 145 €',
-        address: 'Via Roma, 17',
-        dist: 'Centro-mare · 6–8 min da P.zza Libertà',
-        note: 'Cenone di San Silvestro su TheFork (confermare fascia oraria del 31/12).',
-        booking: 'online',
-        bookingText: 'Online su TheFork',
-        phone: '',
-        url: 'https://www.thefork.it/ristorante/cucina-uvenude-social-table-r865150',
-        cta: 'Prenota su TheFork',
-        extras: [{ label: 'Gambero Rosso', url: 'https://www.gamberorosso.it/attualita/dove-mangiare-salerno/' }]
-      },
-      {
-        name: 'Vicolo della Neve',
-        kind: 'Storica osteria e pizzeria salernitana',
-        primaryGroup: 'cenone',
-        tags: ['cenone', 'ristorante', 'pizzeria'],
-        area: 'center',
-        guide: 'Gambero Rosso · 9,2/10 TheFork',
-        price: 'Cenone 95 €',
-        address: 'Vicolo della Neve, 22/24',
-        dist: 'Centro storico · 5 min mare · 7 min P.zza Libertà',
-        note: 'Menù Vigilia di Capodanno 95 € (Pranzo 1/1 55 €). Online pieno: chiamare per disdette.',
+        tags: ['cenone'],
+        area: 'car',
+        guide: 'Vista Golfo · Vietri sul Mare',
+        priceBadge: 'Cenone 190 €',
+        priceConfirmed: true,
+        priceTier: 'high',
+        priceTbd: false,
+        address: 'Via Benedetto Croce · Vietri sul Mare',
+        dist: 'Fuori centro · 5–10 min in auto dal porto di Salerno',
+        note: 'Solo Cenone 31/12 anche senza pernottamento: 190 € adulti (100 € bambini 3–11 anni), acqua e vini selezione inclusi, live show e disco. Pranzo 1/1: 80 €.',
         booking: 'phone',
-        bookingText: 'Online pieno · Chiama',
-        phone: '089 7012684',
-        url: 'https://www.thefork.it/ristorante/vicolo-della-neve-r849252',
-        cta: 'Menù su TheFork',
+        bookingText: 'Telefono o email hotel',
+        phone: '089 7633111',
+        url: 'https://www.lloydsbaiahotel.it/offerte/capodanno-2027/',
+        cta: 'Offerta Capodanno 2027',
         extras: []
       },
       {
         name: 'Grand Hotel Salerno',
-        kind: 'Classico Cenone e Veglione d’hotel con musica',
+        kind: 'Classico Cenone e Veglione d’hotel sul mare',
         primaryGroup: 'cenone',
         tags: ['cenone'],
         area: 'center',
         guide: 'Fronte mare · 3,8★ Google',
-        price: '',
+        priceBadge: '31/12 su richiesta',
+        priceConfirmed: false,
+        priceTier: 'high',
+        priceTbd: true,
         address: 'Lungomare Clemente Tafuri, 1',
         dist: 'Sul mare · 450 m dalla Stazione · 20 min P.zza Libertà',
-        note: 'Formula veglione tradizionale d’albergo.',
+        note: 'Cenone con musica dal vivo confermato; tariffa solo cena non pubblicata online (chiedere a Reception/Cerimonie).',
         booking: 'phone',
         bookingText: 'Sito, telefono o WhatsApp',
         phone: '+39 089 7041111',
@@ -640,33 +721,18 @@
         tags: ['cenone', 'ristorante'],
         area: 'car',
         guide: '1 Stella MICHELIN · 4,5★',
-        price: '',
+        priceBadge: '31/12 su richiesta',
+        priceConfirmed: false,
+        priceTier: 'high',
+        priceTbd: true,
         address: 'Via Benedetto Croce, 2 · Vietri sul Mare',
         dist: 'Fuori centro · 5–10 min in auto dal porto',
-        note: 'Contattare direttamente per disponibilità e tariffe del 31/12.',
+        note: 'Ristorante stellato separato dalla sala banchetti del Lloyd’s Baia: tariffa del 31/12 non pubblicata online, chiamare.',
         booking: 'online',
         bookingText: 'Sito ufficiale o telefono',
         phone: '+39 089 7633686',
         url: 'https://remauri.it/',
         cta: 'Sito ufficiale',
-        extras: []
-      },
-      {
-        name: 'Hotel Olimpico',
-        kind: 'Cenone e Veglione 2027 con navetta gratuita',
-        primaryGroup: 'cenone',
-        tags: ['cenone'],
-        area: 'car',
-        guide: 'Cenone confermato · Vini inclusi',
-        price: 'Cenone 140 €',
-        address: 'Via Lago Trasimeno · Pontecagnano',
-        dist: 'Fuori centro · Navetta gratuita per Salerno centro',
-        note: 'Cena ore 20:00: 140 € adulti, 70 € bambini, vini inclusi.',
-        booking: 'online',
-        bookingText: 'Sito, WhatsApp o telefono',
-        phone: '+39 089 203 004',
-        url: 'https://www.hotelolimpico.it/menu-capodanno-cenone-veglione-2027-a-salerno-costiera-amalfitana.htm',
-        cta: 'Menù Capodanno 2027',
         extras: []
       },
       {
@@ -676,10 +742,13 @@
         tags: ['cenone'],
         area: 'car',
         guide: 'Gran Galà confermato',
-        price: '',
+        priceBadge: '31/12 su richiesta',
+        priceConfirmed: false,
+        priceTier: 'high',
+        priceTbd: true,
         address: 'Via Prese · Pizzolano / Fisciano',
         dist: 'Entroterra · 15–20 min in auto',
-        note: 'Musica live, fuochi e tombolata (non sul mare).',
+        note: 'Serata del 31/12 confermata con musica live, fuochi e tombolata; prezzo comunicato solo telefonicamente.',
         booking: 'phone',
         bookingText: 'Solo telefono',
         phone: '+39 089 958883',
@@ -688,7 +757,7 @@
         extras: []
       },
 
-      // RISTORANTI & OSTERIE
+      // RISTORANTI & OSTERIE (PREZZO MEDIO ALLA CARTA VERIFICATO · 31/12 DA CONFERMARE)
       {
         name: 'Pescheria',
         kind: 'Cucina di pesce contemporanea',
@@ -696,10 +765,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: 'Guida MICHELIN · 4,5★ Google',
-        price: '',
+        priceBadge: '~45 € · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: true,
         address: 'Piazza della Libertà, 1',
         dist: 'Direttamente nella piazza del concerto',
-        note: 'Al completo su TheFork: chiamare per eventuali disdette e info accessi.',
+        note: 'Media alla carta 45 € (TheFork). Tariffa Capodanno 2027 non pubblicata (in passato ~120 €); online pieno, chiamare.',
         booking: 'phone',
         bookingText: 'TheFork pieno · Chiama',
         phone: '089 9955823',
@@ -717,10 +789,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: '9,5/10 TheFork · 4,8★ Google',
-        price: '',
+        priceBadge: '~30 € · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Via Roma, 272',
         dist: '3 min a piedi da P.zza Libertà e Lungomare',
-        note: 'Opzioni senza glutine. Tra i migliori indirizzi vicinissimi al palco.',
+        note: 'Media alla carta 30 € (TheFork); opzioni senza glutine. Confermare se il 31/12 lavora alla carta o con menù fisso.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
         phone: '089 7015250',
@@ -735,10 +810,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: 'Guida MICHELIN · 4,5★ Google',
-        price: '',
+        priceBadge: 'MICHELIN €€€',
+        priceConfirmed: false,
+        priceTier: 'high',
+        priceTbd: true,
         address: 'Corso Giuseppe Garibaldi, 214',
         dist: 'Parallela al Lungomare · 10 min P.zza Libertà',
-        note: '',
+        note: 'Fascia €€€ sulla Guida MICHELIN 2027. Tariffa del 31/12 non pubblicata online: chiedere via tel. o WhatsApp.',
         booking: 'phone',
         bookingText: 'Telefono o WhatsApp da sito',
         phone: '089 209 3703',
@@ -753,10 +831,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: 'Guida MICHELIN',
-        price: '',
+        priceBadge: 'MICHELIN €€',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: true,
         address: 'Via Antonio Mazza, 30',
         dist: 'Centro storico · 6 min mare · 10 min P.zza Libertà',
-        note: 'Prenotazione online dal sito o via WhatsApp (+39 328 679 1382).',
+        note: 'Fascia €€ sulla Guida MICHELIN 2027. Tariffa 31/12 non pubblicata online: verificare sul sito o via WhatsApp (+39 328 679 1382).',
         booking: 'online',
         bookingText: 'Form sito, tel. o WhatsApp',
         phone: '+39 089 995 8437',
@@ -771,10 +852,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: '9,6/10 TheFork · 701 rec.',
-        price: '',
+        priceBadge: '~35 € · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Lungomare Clemente Tafuri, 2',
         dist: 'Fronte mare · 800 m dalla Stazione FS',
-        note: '',
+        note: 'Media alla carta 35 € (TheFork). Confermare formula e prezzo della sera del 31/12.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
         phone: '333 807 0272',
@@ -789,10 +873,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: 'Bib Gourmand MICHELIN · 9,5/10',
-        price: '',
+        priceBadge: '~30 € · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Via Luigi Guercio, 1',
         dist: 'Centro / Carmine · 10–12 min dal Lungomare',
-        note: 'Costola più accessibile di Pescheria con ottimo rapporto qualità/prezzo.',
+        note: 'Media alla carta 30 € (TheFork). Costola accessibile di Pescheria; verificare menù e prezzo del 31/12.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
         phone: '089 2098475',
@@ -807,10 +894,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: '9,6/10 TheFork · 4,7★ Google',
-        price: '',
+        priceBadge: '~28 € · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Via Velia, 26',
         dist: 'Centro · 4 min a piedi dal Lungomare Trieste',
-        note: 'Disponibili opzioni senza glutine, vegetariane e vegane.',
+        note: 'Media alla carta 28 € (TheFork); opzioni senza glutine e vegane. Verificare formula del 31/12.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
         phone: '089 9848214',
@@ -825,16 +915,19 @@
         tags: ['ristorante'],
         area: 'center',
         guide: 'Slow Food · 4,7★ Google',
-        price: '',
+        priceBadge: '~30–35 € · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Via dei Canali, 34',
         dist: 'Centro storico (zona Duomo) · 6 min dal mare',
-        note: '',
+        note: 'Dal menù ufficiale: antipasti 9–13 €, primi 12–14 €, secondi 11–15 €, dolci 5–7 €. Verificare apertura e tariffa 31/12.',
         booking: 'online',
         bookingText: 'Form sito, tel. o WhatsApp',
         phone: '339 525 2672',
         url: 'https://www.osteriacanali.com/contatti/',
         cta: 'Form prenotazioni',
-        extras: [{ label: 'Sito ufficiale', url: 'https://www.osteriacanali.com/' }]
+        extras: [{ label: 'Menù ufficiale', url: 'https://www.osteriacanali.com/menu-osteria-canali/' }]
       },
       {
         name: 'Ristorante Cicirinella',
@@ -843,10 +936,13 @@
         tags: ['ristorante'],
         area: 'center',
         guide: '4,6★ Google · 1.324 rec.',
-        price: '',
+        priceBadge: '€€ · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: true,
         address: 'Via Antonio Genovese, 28',
         dist: 'Centro storico (zona Duomo) · 6 min dal mare',
-        note: '',
+        note: 'Nessun listino 31/12 pubblicato online: confermare apertura e prezzo chiamando.',
         booking: 'phone',
         bookingText: 'Solo telefono',
         phone: '089 226561',
@@ -858,13 +954,16 @@
         name: 'Ristorante del Centro Storico',
         kind: 'Cucina informale a pochi passi dal palco',
         primaryGroup: 'ristorante',
-        tags: ['ristorante', 'cenone'],
+        tags: ['ristorante'],
         area: 'center',
         guide: '8,7/10 TheFork',
-        price: '',
+        priceBadge: '~22 € · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Roma, 208',
         dist: '5 min a piedi da P.zza Libertà',
-        note: 'Più semplice e turistico, ma comodo per il concerto e con voce Capodanno su TheFork.',
+        note: 'Media alla carta 22 € (TheFork: primi di mare 15–22 €). Verificare se il 31/12 applica menù fisso.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
         phone: '339 629 6555',
@@ -881,10 +980,13 @@
         tags: ['pizzeria'],
         area: 'center',
         guide: '50 Top Pizza · 4,6★ Google',
-        price: '',
+        priceBadge: '€€ · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Lungomare Trieste, 218/220',
         dist: 'Fronte mare · 5 min a piedi da P.zza Libertà',
-        note: 'Riferimento assoluto per la pizza sul Lungomare.',
+        note: 'Fascia pizzeria gourmet leggermente sopra la media cittadina. Confermare sempre l’apertura serale del 31/12.',
         booking: 'online',
         bookingText: 'Form sito o telefono',
         phone: '089 9952798',
@@ -899,10 +1001,13 @@
         tags: ['pizzeria'],
         area: 'center',
         guide: '50 Top Pizza · 9,5/10 TheFork',
-        price: '',
+        priceBadge: '~18 € · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Lungomare Trieste, 98',
         dist: 'Fronte mare · Lungomare centrale',
-        note: 'Anche senza glutine e opzioni vegane.',
+        note: 'Media alla carta 18 € su TheFork (degustazione 6 portate 30 €); anche senza glutine e vegano. Confermare orari 31/12.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
         phone: '089 2963294',
@@ -917,10 +1022,13 @@
         tags: ['pizzeria'],
         area: 'center',
         guide: '9,2/10 TheFork · 4,4★ Google',
-        price: '',
+        priceBadge: '~15 € · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Roma, 238/240',
         dist: '3–4 min a piedi da P.zza Libertà',
-        note: 'Disponibile anche senza glutine.',
+        note: 'Media alla carta 15 € su TheFork (Margherita 7 €, Provola e pepe 9 €); anche senza glutine. Chiamare per il 31/12.',
         booking: 'online',
         bookingText: 'Online su TheFork o tel.',
         phone: '089 2148942',
@@ -935,10 +1043,13 @@
         tags: ['pizzeria'],
         area: 'center',
         guide: 'Gambero Rosso · 4,3★ Google',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Santa Teresa, 1 (Sant’Anna al Porto)',
         dist: '2 min a piedi da P.zza Libertà e Santa Teresa',
-        note: '',
+        note: 'Prezzi da pizzeria artigianale alla carta; confermare apertura del 31/12 sera su WhatsApp o tel.',
         booking: 'phone',
         bookingText: 'Telefono o WhatsApp',
         phone: '347 6073735',
@@ -953,10 +1064,13 @@
         tags: ['pizzeria', 'walkin', 'altro'],
         area: 'center',
         guide: 'Gambero Rosso · 8,4/10 TheFork',
-        price: '',
+        priceBadge: '~26 € · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Lungomare Trieste, 86',
         dist: 'Fronte mare · Lungomare Trieste',
-        note: 'Si prenota su TheFork per cenare al tavolo; senza prenotazione al banco per il cuoppo.',
+        note: 'Media alla carta 26 € al tavolo su TheFork (antipasti di mare 15–16 €); cuoppo da asporto al banco senza prenotazione.',
         booking: 'online',
         bookingText: 'TheFork (tavolo) · Libero (cuoppo)',
         phone: '',
@@ -971,10 +1085,13 @@
         tags: ['pizzeria'],
         area: 'center',
         guide: '4,5★ Google · 2.559 rec.',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Romualdo II Guarna, 15',
         dist: 'Centro storico · 6–7 min dal Lungomare',
-        note: '',
+        note: 'Prezzi da pizzeria tradizionale alla carta; confermare apertura del 31/12 al telefono.',
         booking: 'phone',
         bookingText: 'Telefono',
         phone: '089 2966164',
@@ -989,10 +1106,13 @@
         tags: ['pizzeria'],
         area: 'center',
         guide: '4,7★ Google · 1.458 rec.',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Corso Giuseppe Garibaldi, 201',
         dist: 'Parallela al Lungomare',
-        note: '',
+        note: 'Prezzi alla carta; chiamare per conferma turno serale del 31/12.',
         booking: 'phone',
         bookingText: 'Telefono',
         phone: '089 7010467',
@@ -1007,10 +1127,13 @@
         tags: ['pizzeria'],
         area: 'center',
         guide: '4,6★ Google · 8,7/10 TheFork',
-        price: '',
+        priceBadge: '~20 € · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Corso Vittorio Emanuele, 211',
         dist: 'Corso Luci d’Artista · 6 min dal mare',
-        note: '',
+        note: 'Media alla carta 20 € su TheFork; confermare gli orari serali del 31/12.',
         booking: 'online',
         bookingText: 'Form sito, TheFork o tel.',
         phone: '089 2890730',
@@ -1025,10 +1148,13 @@
         tags: ['pizzeria'],
         area: 'car',
         guide: '3 Spicchi Gambero Rosso · 50 Top Pizza',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Irno, 2 · Irno Center (Fratte)',
         dist: 'Fuori centro · 10 min in auto con parcheggio',
-        note: 'Unica pizzeria di Salerno città con 3 Spicchi Gambero Rosso.',
+        note: 'Unica pizzeria di Salerno città con 3 Spicchi Gambero Rosso; verificare orari 31/12.',
         booking: 'online',
         bookingText: 'Form sito o telefono',
         phone: '+39 089 2863178',
@@ -1043,10 +1169,13 @@
         tags: ['pizzeria'],
         area: 'car',
         guide: 'Gambero Rosso · 4,5★ Google',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Tommaso Prudenza, 13',
         dist: 'Periferia est · 15 min in auto',
-        note: '',
+        note: 'Prezzi popolari alla carta; verificare orari del 31/12 al telefono.',
         booking: 'phone',
         bookingText: 'Telefono',
         phone: '089 330021',
@@ -1063,7 +1192,10 @@
         tags: ['pizzeria', 'walkin'],
         area: 'center',
         guide: 'Sede diretta Napoli · 4,2★ Google',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Piazza Sedile di Portanova, 21',
         dist: 'Sotto l’albero delle Luci · 5 min mare · 10 min palco',
         note: 'Non accetta prenotazioni: si fa la fila sul posto. Chiama solo per gli orari del 31/12.',
@@ -1081,10 +1213,13 @@
         tags: ['pizzeria', 'walkin'],
         area: 'center',
         guide: '4,3★ Google · 4.022 rec.',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Lungomare Trieste, 18/20',
         dist: 'Fronte mare · Zona Piazza della Concordia',
-        note: 'Senza prenotazione, con fila a ricambio rapido. Verificare orari 31/12.',
+        note: 'Senza prenotazione, con fila a ricambio rapido. Verificare gli orari del 31/12.',
         booking: 'walkin',
         bookingText: 'Non si prenota',
         phone: '089 9103054',
@@ -1099,7 +1234,10 @@
         tags: ['walkin', 'altro'],
         area: 'center',
         guide: 'Gambero Rosso',
-        price: '',
+        priceBadge: '€ · street food',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Porta Elina, 7 / Piazza Portanova',
         dist: 'Centro storico · 8 min a piedi da P.zza Libertà',
         note: 'Perfetto per mangiare camminando prima del concerto.',
@@ -1117,7 +1255,10 @@
         tags: ['walkin', 'altro'],
         area: 'center',
         guide: 'Gambero Rosso · 4,4★ Google',
-        price: '',
+        priceBadge: '€ · street food',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Traversa Bove, 12',
         dist: 'Centro · Tra Via dei Principati e C.so V. Emanuele',
         note: 'Di solito chiude alle 21:00: ideale per uno spuntino pre-serata.',
@@ -1135,7 +1276,10 @@
         tags: ['walkin', 'altro'],
         area: 'center',
         guide: 'Storica dal 1868 · Gambero Rosso',
-        price: '',
+        priceBadge: '€ · banco',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via dei Mercanti, 75',
         dist: 'Centro storico · 6 min dal Lungomare',
         note: '',
@@ -1155,10 +1299,13 @@
         tags: ['altro', 'ristorante'],
         area: 'center',
         guide: 'Slow Food · 4,7★ Google',
-        price: '',
+        priceBadge: '€€ · carta',
+        priceConfirmed: false,
+        priceTier: 'mid',
+        priceTbd: false,
         address: 'Via delle Botteghelle, 65',
         dist: 'Centro storico · 6–7 min dal Lungomare',
-        note: 'Ottima per aperitivo o cena informale. Si ordina al banco prima di sedersi.',
+        note: 'Ottima per aperitivo o cena informale (si ordina al banco prima di sedersi). Verificare apertura 31/12 su WhatsApp.',
         booking: 'phone',
         bookingText: 'Solo WhatsApp (329 9891410)',
         phone: '329 9891410',
@@ -1173,10 +1320,13 @@
         tags: ['altro', 'ristorante'],
         area: 'center',
         guide: '4,5★ Google · 4.453 rec.',
-        price: '',
+        priceBadge: '€ · carta',
+        priceConfirmed: false,
+        priceTier: 'low',
+        priceTbd: false,
         address: 'Via Santi Martiri Salernitani, 58/62',
         dist: 'Centro · 5 min dal Lungomare Trieste',
-        note: 'Molto comoda anche per celiaci e gruppi con orari flessibili.',
+        note: 'Molto comoda anche per celiaci e gruppi con orari flessibili. Verificare orari 31/12.',
         booking: 'online',
         bookingText: 'Form sito o telefono',
         phone: '089 995 2553',
@@ -1186,47 +1336,9 @@
       }
     ];
 
-    const TIER_SYMBOL = { low: '€', mid: '€€', high: '€€€' };
-    const PRICE_TIERS = {
-      'Suscettibile Salerno': 'high',
-      'Controvento Braceria di Mare': 'high',
-      'Cucina Uvenude (Social Table)': 'high',
-      'Vicolo della Neve': 'high',
-      'Grand Hotel Salerno': 'high',
-      'Re Maurì': 'high',
-      'Hotel Olimpico': 'high',
-      'Villa Gloria': 'high',
-      'Pescheria': 'high',
-      'Terraferma': 'mid',
-      'Casamare': 'high',
-      'Hydra – Fine Food & Wine Cellar': 'high',
-      'Ristorante La Conchiglia': 'mid',
-      'Bistrot di Pescheria': 'mid',
-      'Manteca – Risotti e Gnocchi': 'mid',
-      'Osteria Canali': 'mid',
-      'Ristorante Cicirinella': 'mid',
-      'Ristorante del Centro Storico': 'mid',
-      'Pizzeria Giagiù': 'low',
-      'Daniele Gourmet – Salerno': 'low',
-      'Gli Esposito Pizzeria': 'low',
-      'Resilienza': 'low',
-      'Spunzillo': 'low',
-      'Pizzeria Criscemunno': 'low',
-      'Ristorante Pizzeria Quanto Basta': 'low',
-      'Pizzium – Salerno': 'low',
-      'Pizzeria Màdia': 'low',
-      'Carminuccio a Mariconda': 'low',
-      'L’Antica Pizzeria Da Michele': 'low',
-      'Pizzeria Errico Porzio Salerno': 'low',
-      'Pizzaportafoglio & Fessarie': 'low',
-      'Friggitoria Sabatino': 'low',
-      'Antica Dolceria Pantaleone 1868': 'low',
-      'Botteghelle 65': 'mid',
-      'Al Dente Spaghetteria': 'low'
-    };
-
     const state = {
       category: 'all',
+      search: '',
       price: 'all',
       booking: 'all',
       area: 'all'
@@ -1256,14 +1368,14 @@
       const dotClass = v.booking === 'online' ? 'dot-online' : v.booking === 'phone' ? 'dot-phone' : 'dot-walkin';
       const statusClass = v.booking === 'online' ? 'status-online' : v.booking === 'phone' ? 'status-phone' : 'status-walkin';
       const telHref = v.phone ? `tel:${v.phone.replace(/[^+\d]/g, '')}` : '';
-      const tier = PRICE_TIERS[v.name] || 'mid';
+      const badgeClass = v.priceConfirmed ? 'tag-price' : 'tag-carta';
 
       return `
         <article class="card">
           <div>
             <div class="card-meta">
               <span class="tag-guide">${v.guide}</span>
-              ${v.price ? `<span class="tag-price">${v.price}</span>` : `<span class="tag-rating">${TIER_SYMBOL[tier]}</span>`}
+              <span class="${badgeClass}">${v.priceBadge}</span>
             </div>
             <h3 class="card-name">${v.name}</h3>
             <p class="card-kind">${v.kind}</p>
@@ -1293,11 +1405,20 @@
       `;
     }
 
+    function normalize(str) {
+      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
     function render() {
       renderTabs();
+      const q = normalize(state.search.trim());
+
       const filtered = VENUES.filter(v => {
         if (state.category !== 'all' && !v.tags.includes(state.category)) return false;
-        if (state.price !== 'all' && PRICE_TIERS[v.name] !== state.price) return false;
+        if (q && !normalize(v.name).includes(q)) return false;
+        if (state.price === 'nye' && !v.priceConfirmed) return false;
+        if (state.price === 'tbd' && !v.priceTbd) return false;
+        if ((state.price === 'low' || state.price === 'mid' || state.price === 'high') && v.priceTier !== state.price) return false;
         if (state.booking !== 'all' && v.booking !== state.booking) return false;
         if (state.area !== 'all' && v.area !== state.area) return false;
         return true;
@@ -1314,9 +1435,11 @@
         `;
         document.getElementById('resetBtn').addEventListener('click', () => {
           state.category = 'all';
+          state.search = '';
           state.price = 'all';
           state.booking = 'all';
           state.area = 'all';
+          document.getElementById('searchInput').value = '';
           document.getElementById('priceFilter').value = 'all';
           document.getElementById('bookingFilter').value = 'all';
           document.getElementById('areaFilter').value = 'all';
@@ -1357,6 +1480,10 @@
       }
     }
 
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      render();
+    });
     document.getElementById('priceFilter').addEventListener('change', e => {
       state.price = e.target.value;
       render();
